@@ -4,8 +4,8 @@
 #
 # This script uses Ash domain functions to create seed data.
 
-alias Ytdarr.Content
-alias Ytdarr.Content.PlaylistVideo
+alias Ytarr.Content
+alias Ytarr.Content.PlaylistVideo
 
 require Ash.Query
 

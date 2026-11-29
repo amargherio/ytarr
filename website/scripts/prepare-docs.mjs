@@ -101,12 +101,12 @@ export async function prepareDocs({ repoRoot: root, siteRoot: site, releases }) 
 
 async function publishedReleases() {
   const releases = [];
-  let url = 'https://api.github.com/repos/amargherio/ytdarr/releases?per_page=100';
+  let url = 'https://api.github.com/repos/amargherio/ytarr/releases?per_page=100';
   while (url) {
     const response = await fetch(url, {
       headers: {
         Accept: 'application/vnd.github+json',
-        'User-Agent': 'ytdarr-website-build',
+        'User-Agent': 'ytarr-website-build',
         ...(process.env.GH_TOKEN ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {}),
       },
     });

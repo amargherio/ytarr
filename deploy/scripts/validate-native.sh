@@ -79,4 +79,4 @@ host_glibc="${host_glibc#glibc }"
 [[ "$host_glibc" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)*$ ]] || fail "unrecognized host glibc version"
 printf '%s\n%s\n' "${fields[glibc_version]}" "$host_glibc" | sort -V -C || fail "archive needs glibc ${fields[glibc_version]}, host has $host_glibc"
 
-echo "Validated Ytdarr $RELEASE_VERSION for $host_os-$host_version-$host_arch (glibc $host_glibc)"
+echo "Validated Ytarr $RELEASE_VERSION for $host_os-$host_version-$host_arch (glibc $host_glibc)"

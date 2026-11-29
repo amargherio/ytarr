@@ -63,7 +63,7 @@
   ],
   "table": "app_settings",
   "hash": "2584124BDF8FD42BC7F5A2BA2FDFE3940971BB4F0C7EFF65B4F005BBF04E3C24",
-  "repo": "Elixir.Ytdarr.Repo",
+  "repo": "Elixir.Ytarr.Repo",
   "multitenancy": {
     "global": null,
     "attribute": null,

@@ -1,6 +1,6 @@
 ---
 title: Podman Quadlet installation
-description: Build Ytdarr locally with Podman or operate a tagged release through a systemd Quadlet.
+description: Build Ytarr locally with Podman or operate a tagged release through a systemd Quadlet.
 sidebar:
   order: 2
 ---
@@ -15,7 +15,7 @@ For this Unreleased version, build and run the exact local image named by `VERSI
    version="$(tr -d '[:space:]' < VERSION)"
    podman build --platform linux/amd64 -f deploy/Dockerfile \
      --build-arg VERSION="$version" \
-     -t "localhost/ytdarr:$version" .
+     -t "localhost/ytarr:$version" .
    ```
 
    The Dockerfile builds the checksum-verified toolchain matching `.tool-versions` on a digest-pinned base. `just container-build` uses this same default build without a builder-image override.
@@ -25,37 +25,37 @@ For this Unreleased version, build and run the exact local image named by `VERSI
    ```sh
    version="$(tr -d '[:space:]' < VERSION)"
    temp_quadlet="$(mktemp)"
-   sed -e "s|^Image=.*|Image=localhost/ytdarr:${version}|" \
+   sed -e "s|^Image=.*|Image=localhost/ytarr:${version}|" \
        -e '/^AutoUpdate=registry$/d' \
-       deploy/ytdarr.container > "$temp_quadlet"
+       deploy/ytarr.container > "$temp_quadlet"
    sudo install -d -m 0755 /etc/containers/systemd
-   sudo install -m 0644 deploy/ytdarr-data.volume /etc/containers/systemd/ytdarr-data.volume
-   sudo install -m 0644 "$temp_quadlet" /etc/containers/systemd/ytdarr.container
+   sudo install -m 0644 deploy/ytarr-data.volume /etc/containers/systemd/ytarr-data.volume
+   sudo install -m 0644 "$temp_quadlet" /etc/containers/systemd/ytarr.container
    rm "$temp_quadlet"
    ```
 
 3. Generate the environment file and create the bind-mounted media directory:
 
    ```sh
-   just generate-env /tmp/ytdarr.env localhost container 4000
-   sudo install -d -m 0750 /etc/ytdarr
-   sudo install -m 0640 /tmp/ytdarr.env /etc/ytdarr/ytdarr.env
-   rm /tmp/ytdarr.env
-   sudo install -d -o 10001 -g 10001 /srv/ytdarr/downloads
+   just generate-env /tmp/ytarr.env localhost container 4000
+   sudo install -d -m 0750 /etc/ytarr
+   sudo install -m 0640 /tmp/ytarr.env /etc/ytarr/ytarr.env
+   rm /tmp/ytarr.env
+   sudo install -d -o 10001 -g 10001 /srv/ytarr/downloads
    ```
 
-   Replace `localhost` with the trusted-network host name before exposing the service. Keep `/etc/ytdarr/ytdarr.env` private. The Quadlet keeps SQLite in the persistent `ytdarr-data.volume`, mounts `/srv/ytdarr/downloads` at `/downloads:Z`, and checks `/health/ready` on port 4000.
+   Replace `localhost` with the trusted-network host name before exposing the service. Keep `/etc/ytarr/ytarr.env` private. The Quadlet keeps SQLite in the persistent `ytarr-data.volume`, mounts `/srv/ytarr/downloads` at `/downloads:Z`, and checks `/health/ready` on port 4000.
 
 4. Start and inspect it with systemd:
 
    ```sh
    sudo systemctl daemon-reload
-   sudo systemctl enable --now ytdarr.service
-   sudo systemctl status ytdarr.service
+   sudo systemctl enable --now ytarr.service
+   sudo systemctl status ytarr.service
    curl --fail http://127.0.0.1:4000/health/ready
    ```
 
-Expected result: the service is active and the readiness request succeeds. Stop it with `sudo systemctl stop ytdarr.service`. If Podman reports a label or permission failure, recheck the `:Z` mount and that UID/GID `10001` can write the host directory.
+Expected result: the service is active and the readiness request succeeds. Stop it with `sudo systemctl stop ytarr.service`. If Podman reports a label or permission failure, recheck the `:Z` mount and that UID/GID `10001` can write the host directory.
 
 ## Released images and updates
 

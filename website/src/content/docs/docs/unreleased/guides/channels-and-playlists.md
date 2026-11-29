@@ -33,6 +33,6 @@ On a channel detail page, inspect discovered playlists and choose whether to mon
 
 ## Remove a channel safely
 
-From the **channel list**, **Remove → Keep downloaded files** removes the Ytdarr record but preserves downloaded files. **Remove → Delete downloaded files** asks for confirmation and recursively deletes the stored channel directory; it is irreversible. Back up any media you need before confirming it.
+From the **channel list**, **Remove → Keep downloaded files** removes the Ytarr record but preserves downloaded files. **Remove → Delete downloaded files** asks for confirmation and recursively deletes the stored channel directory; it is irreversible. Back up any media you need before confirming it.
 
 Do not rely on a channel-detail **Delete Files** control: the channel-detail channel/playlist/all-video variants are currently unimplemented stubs. If a removal did not do what you expected, stop issuing delete actions, inspect the channel directory, and use the list-level choice only after confirming its destructive outcome.

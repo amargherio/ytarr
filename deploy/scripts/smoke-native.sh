@@ -7,7 +7,7 @@ version="$(tr -d '\r\n' < VERSION)"
 if [[ "$target" == host ]]; then
   source /etc/os-release
   target="$ID-${VERSION_ID:-rolling}"
-  archive="$root/dist/native/$target/ytdarr-$version-linux-$target-x86_64.tar.gz"
+  archive="$root/dist/native/$target/ytarr-$version-linux-$target-x86_64.tar.gz"
   bash deploy/scripts/run-native-smoke.sh "$archive" "$version"
   exit 0
 fi
@@ -18,9 +18,9 @@ engine="${CONTAINER_ENGINE:-}"
 if [[ -z "$engine" ]]; then
   if command -v podman >/dev/null; then engine=podman; else engine=docker; fi
 fi
-archive="ytdarr-$version-linux-$target-x86_64.tar.gz"
+archive="ytarr-$version-linux-$target-x86_64.tar.gz"
 "$engine" run --rm --platform linux/amd64 --network bridge \
   --volume "$root/dist/native/$target:/input:ro,Z" \
   --volume "$root/deploy/scripts:/smoke:ro,Z" \
-  "localhost/ytdarr-native-runtime:$target" \
+  "localhost/ytarr-native-runtime:$target" \
   bash /smoke/run-native-smoke.sh "/input/$archive" "$version"

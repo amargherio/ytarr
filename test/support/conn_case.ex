@@ -1,4 +1,4 @@
-defmodule YtdarrWeb.ConnCase do
+defmodule YtarrWeb.ConnCase do
   @moduledoc """
   This module defines the test case to be used by
   tests that require setting up a connection.
@@ -11,7 +11,7 @@ defmodule YtdarrWeb.ConnCase do
   we enable the SQL sandbox, so changes done to the database
   are reverted at the end of every test. If you are using
   PostgreSQL, you can even run database tests asynchronously
-  by setting `use YtdarrWeb.ConnCase, async: true`, although
+  by setting `use YtarrWeb.ConnCase, async: true`, although
   this option is not recommended for other databases.
   """
 
@@ -20,20 +20,20 @@ defmodule YtdarrWeb.ConnCase do
   using do
     quote do
       # The default endpoint for testing
-      @endpoint YtdarrWeb.Endpoint
+      @endpoint YtarrWeb.Endpoint
 
-      use YtdarrWeb, :verified_routes
+      use YtarrWeb, :verified_routes
 
       # Import conveniences for testing with connections
       import Plug.Conn
       import Phoenix.ConnTest
-      import Ytdarr.AccountsFixtures
-      import YtdarrWeb.ConnCase
+      import Ytarr.AccountsFixtures
+      import YtarrWeb.ConnCase
     end
   end
 
   setup tags do
-    Ytdarr.DataCase.setup_sandbox(tags)
+    Ytarr.DataCase.setup_sandbox(tags)
     {:ok, conn: Phoenix.ConnTest.build_conn()}
   end
 
@@ -53,7 +53,7 @@ defmodule YtdarrWeb.ConnCase do
       setup :register_and_sign_in_user
   """
   def register_and_sign_in_user(%{conn: conn}) do
-    user = Ytdarr.AccountsFixtures.user_fixture()
+    user = Ytarr.AccountsFixtures.user_fixture()
     %{conn: sign_in(conn, user), user: user}
   end
 end

@@ -1,11 +1,11 @@
 ---
-title: Ytdarr documentation
-description: Task-oriented documentation for installing, operating, configuring, and contributing to Ytdarr.
+title: Ytarr documentation
+description: Task-oriented documentation for installing, operating, configuring, and contributing to Ytarr.
 sidebar:
   order: 1
 ---
 
-Ytdarr is a self-hosted YouTube channel monitor and video downloader for Jellyfin, Plex, and Emby. A **channel** is a show, a channel upload year is a season, and a downloaded **video** is an episode. Ytdarr uses Phoenix LiveView and SQLite for the application, Oban for background jobs, the YouTube Data API for metadata, and yt-dlp for files.
+Ytarr is a self-hosted YouTube channel monitor and video downloader for Jellyfin, Plex, and Emby. A **channel** is a show, a channel upload year is a season, and a downloaded **video** is an episode. Ytarr uses Phoenix LiveView and SQLite for the application, Oban for background jobs, the YouTube Data API for metadata, and yt-dlp for files.
 
 These are **Unreleased** development-build docs: no stable release is published. When releases exist, the site retains the newest stable patch from each minor line. Select the version that matches the code you run before following a command.
 

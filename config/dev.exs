@@ -2,8 +2,8 @@ import Config
 config :ash, policies: [show_policy_breakdowns?: true]
 
 # Configure your database
-config :ytdarr, Ytdarr.Repo,
-  database: Path.expand("../ytdarr_dev.db", __DIR__),
+config :ytarr, Ytarr.Repo,
+  database: Path.expand("../ytarr_dev.db", __DIR__),
   pool_size: 5,
   stacktrace: true,
   show_sensitive_data_on_connection_error: true
@@ -14,7 +14,7 @@ config :ytdarr, Ytdarr.Repo,
 # The watchers configuration can be used to run external
 # watchers to your application. For example, we can use it
 # to bundle .js and .css sources.
-config :ytdarr, YtdarrWeb.Endpoint,
+config :ytarr, YtarrWeb.Endpoint,
   # Binding to loopback ipv4 address prevents access from other machines.
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
   http: [ip: {127, 0, 0, 1}, port: String.to_integer(System.get_env("PORT") || "4000")],
@@ -23,8 +23,8 @@ config :ytdarr, YtdarrWeb.Endpoint,
   debug_errors: true,
   secret_key_base: "9krcTlbIfcpoVu3iCN+KY1YULx9gsIc3R5heCo5TUqfns9gTo2icVxmgxhRsQboF",
   watchers: [
-    esbuild: {Esbuild, :install_and_run, [:ytdarr, ~w(--sourcemap=inline --watch)]},
-    tailwind: {Tailwind, :install_and_run, [:ytdarr, ~w(--watch)]}
+    esbuild: {Esbuild, :install_and_run, [:ytarr, ~w(--sourcemap=inline --watch)]},
+    tailwind: {Tailwind, :install_and_run, [:ytarr, ~w(--watch)]}
   ]
 
 # ## SSL Support
@@ -51,18 +51,18 @@ config :ytdarr, YtdarrWeb.Endpoint,
 # different ports.
 
 # Watch static and templates for browser reloading.
-config :ytdarr, YtdarrWeb.Endpoint,
+config :ytarr, YtarrWeb.Endpoint,
   live_reload: [
     web_console_logger: true,
     patterns: [
       ~r"priv/static/(?!uploads/).*(js|css|png|jpeg|jpg|gif|svg)$",
       ~r"priv/gettext/.*(po)$",
-      ~r"lib/ytdarr_web/(?:controllers|live|components|router)/?.*\.(ex|heex)$"
+      ~r"lib/ytarr_web/(?:controllers|live|components|router)/?.*\.(ex|heex)$"
     ]
   ]
 
 # Enable dev routes for dashboard and mailbox
-config :ytdarr, dev_routes: true, token_signing_secret: "C+0uzxBTW7cbpMvGW1DEBrABKmY8hL0H"
+config :ytarr, dev_routes: true, token_signing_secret: "C+0uzxBTW7cbpMvGW1DEBrABKmY8hL0H"
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"
@@ -86,7 +86,7 @@ config :phoenix_live_view,
 config :swoosh, :api_client, false
 
 # Dev Oban
-config :ytdarr, Oban,
+config :ytarr, Oban,
   engine: Oban.Engines.Lite,
   queues: [
     video_downloader: 2,
@@ -94,10 +94,10 @@ config :ytdarr, Oban,
     sync_worker: 5,
     batch_sync: 1
   ],
-  repo: Ytdarr.Repo
+  repo: Ytarr.Repo
 
 # Nebulex
-config :ytdarr, Ytdarr.Cache.ImageCache,
+config :ytarr, Ytarr.Cache.ImageCache,
   gc_interval: :timer.hours(12),
   max_size: 1_000,
   allocated_memory: 512_000_000,

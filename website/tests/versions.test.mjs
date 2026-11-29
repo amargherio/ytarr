@@ -11,7 +11,7 @@ const git = (root, ...args) => execFileSync('git', args, { cwd: root, encoding: 
 const release = (tag_name, options = {}) => ({ tag_name, draft: false, prerelease: false, ...options });
 
 async function withRepository(callback) {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'ytdarr-docs-'));
+  const root = await mkdtemp(path.join(os.tmpdir(), 'ytarr-docs-'));
   const site = path.join(root, 'website');
   try {
     git(root, 'init', '-b', 'main');

@@ -40,22 +40,22 @@ COPY --from=packaged /out /out
 FROM runtime AS final
 ARG VCS_REF=unknown
 ARG VERSION=dev
-RUN groupadd --system --gid 10001 ytdarr \
-  && useradd --system --uid 10001 --gid ytdarr --home-dir /app --shell /usr/sbin/nologin ytdarr \
+RUN groupadd --system --gid 10001 ytarr \
+  && useradd --system --uid 10001 --gid ytarr --home-dir /app --shell /usr/sbin/nologin ytarr \
   && mkdir -p /app /data /downloads \
-  && chown -R ytdarr:ytdarr /app /data /downloads
+  && chown -R ytarr:ytarr /app /data /downloads
 WORKDIR /app
-ENV DATABASE_PATH=/data/ytdarr.db PHX_SERVER=true PORT=4000
-COPY --from=builder --chown=ytdarr:ytdarr /app/_build/prod/rel/ytdarr ./
-COPY deploy/docker-entrypoint.sh /usr/local/bin/ytdarr-entrypoint
-RUN chmod 0755 /usr/local/bin/ytdarr-entrypoint
-LABEL org.opencontainers.image.source="https://github.com/amargherio/ytdarr" \
+ENV DATABASE_PATH=/data/ytarr.db PHX_SERVER=true PORT=4000
+COPY --from=builder --chown=ytarr:ytarr /app/_build/prod/rel/ytarr ./
+COPY deploy/docker-entrypoint.sh /usr/local/bin/ytarr-entrypoint
+RUN chmod 0755 /usr/local/bin/ytarr-entrypoint
+LABEL org.opencontainers.image.source="https://github.com/amargherio/ytarr" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.version="${VERSION}"
-USER ytdarr
+USER ytarr
 EXPOSE 4000
 VOLUME ["/data", "/downloads"]
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD ["curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:4000/health/ready"]
-ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/ytdarr-entrypoint"]
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/ytarr-entrypoint"]
 CMD ["/app/bin/server"]

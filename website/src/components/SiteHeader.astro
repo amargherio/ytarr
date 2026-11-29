@@ -11,12 +11,12 @@ const isDocumentation = route.id.startsWith('docs/');
 ---
 
 <div class="site-header">
-  <a class="site-wordmark" href={withBase('/')} aria-label="Ytdarr home">Ytdarr</a>
+  <a class="site-wordmark" href={withBase('/')} aria-label="Ytarr home">Ytarr</a>
   <nav class="site-links" aria-label="Site navigation">
     <a href={withBase('/features/')}>Features</a>
     <a href={withBase('/docs/')}>Docs</a>
     <a href={docsHref(version, 'reference')}>Configuration</a>
-    <a href="https://github.com/amargherio/ytdarr">GitHub</a>
+    <a href="https://github.com/amargherio/ytarr">GitHub</a>
   </nav>
   <div class="site-tools">
     <a class="site-search" href={`${withBase('/search/')}?version=${version}`}>Search documentation</a>
@@ -29,7 +29,7 @@ const isDocumentation = route.id.startsWith('docs/');
       <a href={withBase('/docs/')}>Docs</a>
       <a href={docsHref(version, 'reference')}>Configuration</a>
       <a href={`${withBase('/search/')}?version=${version}`}>Search documentation</a>
-      <a href="https://github.com/amargherio/ytdarr">GitHub</a>
+      <a href="https://github.com/amargherio/ytarr">GitHub</a>
       {isDocumentation && <VersionPicker />}
     </nav>
   </details>

@@ -1,9 +1,9 @@
-defmodule Ytdarr.AccountsFixtures do
+defmodule Ytarr.AccountsFixtures do
   @moduledoc """
   Test fixtures for the Accounts domain.
   """
 
-  alias Ytdarr.Accounts.User
+  alias Ytarr.Accounts.User
 
   @default_password "password1234"
 

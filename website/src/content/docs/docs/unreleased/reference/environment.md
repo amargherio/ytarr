@@ -13,14 +13,14 @@ The production runtime requires the following values before it can start:
 
 <dl>
   <dt><code>DATABASE_PATH</code></dt>
-  <dd><strong>Required in production.</strong> SQLite database path. The runtime does not check that this path is absolute, but an absolute host path is the safe operator choice. The generated container environment uses <code>/data/ytdarr.db</code>; the generated native environment uses <code>/var/lib/ytdarr/ytdarr.db</code>.</dd>
+  <dd><strong>Required in production.</strong> SQLite database path. The runtime does not check that this path is absolute, but an absolute host path is the safe operator choice. The generated container environment uses <code>/data/ytarr.db</code>; the generated native environment uses <code>/var/lib/ytarr/ytarr.db</code>.</dd>
   <dt><code>SECRET_KEY_BASE</code> or <code>SECRET_KEY_BASE_FILE</code></dt>
   <dd><strong>Required in production; secret.</strong> Cookie and endpoint secret material. Supply exactly one direct value or one readable file path.</dd>
   <dt><code>TOKEN_SIGNING_SECRET</code> or <code>TOKEN_SIGNING_SECRET_FILE</code></dt>
   <dd><strong>Required in production; secret.</strong> Token-signing material. Supply exactly one direct value or one readable file path.</dd>
 </dl>
 
-`Ytdarr.Env` trims a direct secret value or a secret-file's contents. A missing required value, a blank direct value, an empty secret file, an unreadable file, or a blank `*_FILE` path stops startup. Supplying both members of any direct/file pair is an error **even if one is blank**. Protect the environment file, the secret files, the SQLite database, and backups; masking a key in the interface is not database encryption.
+`Ytarr.Env` trims a direct secret value or a secret-file's contents. A missing required value, a blank direct value, an empty secret file, an unreadable file, or a blank `*_FILE` path stops startup. Supplying both members of any direct/file pair is an error **even if one is blank**. Protect the environment file, the secret files, the SQLite database, and backups; masking a key in the interface is not database encryption.
 
 ## Listener and endpoint
 
@@ -37,18 +37,18 @@ The production runtime requires the following values before it can start:
   <dd>SQLite repository pool size, default <code>10</code>. It must parse as an integer; malformed input stops startup. The generated deployment environment deliberately uses <code>5</code>.</dd>
   <dt><code>DNS_CLUSTER_QUERY</code></dt>
   <dd>Optional DNSCluster query. When absent, clustering is ignored.</dd>
-  <dt><code>YTDARR_IMPORT_ROOTS</code></dt>
+  <dt><code>YTARR_IMPORT_ROOTS</code></dt>
   <dd>Optional, non-secret comma-separated list of absolute directories visible to the service; default is empty, disabling import browsing. Whitespace is trimmed, repeated roots are removed, and a relative path stops startup. Set only trusted-writable, import-only staging paths, not the managed <code>/downloads</code> tree. A source or companion already recorded as another video's downloaded media is rejected. A directory must exist and be writable when browsing/importing; changes take effect after restart. Path checks reject pre-existing symlinks but are not atomic against another process changing directories concurrently. See <a href="../../guides/importing-existing-media/">Import existing media</a>.</dd>
 </dl>
 
-A Compose host-port mapping changes only the host side of `YTDARR_PORT:4000`; it does not change the container listener, the image's `PORT=4000`, or its readiness probe.
+A Compose host-port mapping changes only the host side of `YTARR_PORT:4000`; it does not change the container listener, the image's `PORT=4000`, or its readiness probe.
 
 ## YouTube credential bootstrap
 
 <dl>
-  <dt><code>YTDARR_YOUTUBE_API_KEY</code></dt>
+  <dt><code>YTARR_YOUTUBE_API_KEY</code></dt>
   <dd>Optional secret. A nonempty direct value overrides the database key for runtime calls. It is also saved into an empty database at startup. If it remains present, editing the browser field cannot replace the effective value.</dd>
-  <dt><code>YTDARR_YOUTUBE_API_KEY_FILE</code></dt>
+  <dt><code>YTARR_YOUTUBE_API_KEY_FILE</code></dt>
   <dd>Optional secret-file path. Its trimmed contents can bootstrap <code>youtube.primary_api_key</code> only when the database key is empty. It does not rotate or override an already-stored key.</dd>
 </dl>
 
@@ -61,9 +61,9 @@ These names are consumed by deployment files or image builds, not by the running
 ### Compose and container helpers
 `MIX_ENV`, the image `LANG`, `LANGUAGE`, and `LC_ALL` values, and the commented `TZ` example in `deploy/env.example` are build/tooling or operating-system context, not supported application settings. `RELEASE_NAME` is release-runtime metadata used by the application to decide whether to run migrations; it is not an operator tuning knob.
 <dl>
-  <dt><code>YTDARR_VERSION</code></dt><dd>Compose build argument for the image label; default <code>dev</code>.</dd>
-  <dt><code>YTDARR_PORT</code></dt><dd>Host port published to the fixed container port 4000; default <code>4000</code>.</dd>
-  <dt><code>YTDARR_DOWNLOADS_PATH</code></dt><dd>Host path bound to <code>/downloads</code>; default <code>./downloads</code>. It does not change any stored application root path.</dd>
+  <dt><code>YTARR_VERSION</code></dt><dd>Compose build argument for the image label; default <code>dev</code>.</dd>
+  <dt><code>YTARR_PORT</code></dt><dd>Host port published to the fixed container port 4000; default <code>4000</code>.</dd>
+  <dt><code>YTARR_DOWNLOADS_PATH</code></dt><dd>Host path bound to <code>/downloads</code>; default <code>./downloads</code>. It does not change any stored application root path.</dd>
   <dt><code>BASE_IMAGE</code></dt><dd>Docker base-image build input. Native builds select digest-pinned distribution images from <code>deploy/native-targets.tsv</code>; the default application image uses Ubuntu 24.04.</dd>
   <dt><code>NATIVE_BUILD_JOBS</code></dt><dd>OTP source-build parallelism, default <code>4</code>. Supported by the native build entrypoint and as a Docker build argument.</dd>
   <dt><code>VCS_REF</code>, <code>VERSION</code></dt><dd>OCI image-label build inputs.</dd>
@@ -77,21 +77,21 @@ Erlang and Elixir versions come from `.tool-versions`; their download versions a
 The native scripts read these optional helper overrides:
 
 <dl>
-  <dt><code>YTDARR_APP_USER</code> / <code>YTDARR_APP_GROUP</code></dt><dd>Service account and POSIX group; defaults <code>ytdarr</code>.</dd>
-  <dt><code>YTDARR_INSTALL_ROOT</code></dt><dd>Release installation root; default <code>/opt/ytdarr</code>.</dd>
-  <dt><code>YTDARR_STATE_ROOT</code></dt><dd>State and backup root; default <code>/var/lib/ytdarr</code>.</dd>
-  <dt><code>YTDARR_ENV_FILE</code></dt><dd>Installed environment-file path; default <code>/etc/ytdarr/ytdarr.env</code>.</dd>
-  <dt><code>YTDARR_SERVICE_NAME</code></dt><dd>systemd service name; default <code>ytdarr</code>.</dd>
-  <dt><code>YTDARR_RELEASE_RETENTION</code></dt><dd>Native activation retention count; default <code>3</code>.</dd>
+  <dt><code>YTARR_APP_USER</code> / <code>YTARR_APP_GROUP</code></dt><dd>Service account and POSIX group; defaults <code>ytarr</code>.</dd>
+  <dt><code>YTARR_INSTALL_ROOT</code></dt><dd>Release installation root; default <code>/opt/ytarr</code>.</dd>
+  <dt><code>YTARR_STATE_ROOT</code></dt><dd>State and backup root; default <code>/var/lib/ytarr</code>.</dd>
+  <dt><code>YTARR_ENV_FILE</code></dt><dd>Installed environment-file path; default <code>/etc/ytarr/ytarr.env</code>.</dd>
+  <dt><code>YTARR_SERVICE_NAME</code></dt><dd>systemd service name; default <code>ytarr</code>.</dd>
+  <dt><code>YTARR_RELEASE_RETENTION</code></dt><dd>Native activation retention count; default <code>3</code>.</dd>
 </dl>
 
 > **Native secret-file warning:** the current provisioning helper installs the environment file as mode 0644 and recursively makes its directory world-readable; activation repeats the widening. On a shared or untrusted multi-user host, prefer the container route. On a trusted dedicated host, immediately after **every** provisioning or deployment attempt—including a failed activation—run the following on the target host, substituting configured path/group overrides when used:
 >
 > ```sh
-> sudo chown root:ytdarr /etc/ytdarr/ytdarr.env
-> sudo chmod 0640 /etc/ytdarr/ytdarr.env
-> stat -c '%a %U:%G' /etc/ytdarr/ytdarr.env
-> # 640 root:ytdarr
+> sudo chown root:ytarr /etc/ytarr/ytarr.env
+> sudo chmod 0640 /etc/ytarr/ytarr.env
+> stat -c '%a %U:%G' /etc/ytarr/ytarr.env
+> # 640 root:ytarr
 > ```
 
 ## Recovery checklist

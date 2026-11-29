@@ -2,12 +2,12 @@
 
 set -euo pipefail
 
-readonly APP_USER="${YTDARR_APP_USER:-ytdarr}"
-readonly APP_GROUP="${YTDARR_APP_GROUP:-ytdarr}"
-readonly INSTALL_ROOT="${YTDARR_INSTALL_ROOT:-/opt/ytdarr}"
-readonly STATE_ROOT="${YTDARR_STATE_ROOT:-/var/lib/ytdarr}"
-readonly ENV_TARGET="${YTDARR_ENV_FILE:-/etc/ytdarr/ytdarr.env}"
-readonly SERVICE_NAME="${YTDARR_SERVICE_NAME:-ytdarr}"
+readonly APP_USER="${YTARR_APP_USER:-ytarr}"
+readonly APP_GROUP="${YTARR_APP_GROUP:-ytarr}"
+readonly INSTALL_ROOT="${YTARR_INSTALL_ROOT:-/opt/ytarr}"
+readonly STATE_ROOT="${YTARR_STATE_ROOT:-/var/lib/ytarr}"
+readonly ENV_TARGET="${YTARR_ENV_FILE:-/etc/ytarr/ytarr.env}"
+readonly SERVICE_NAME="${YTARR_SERVICE_NAME:-ytarr}"
 
 usage() {
   echo "Usage: $0 [--dry-run] SERVICE_FILE ENV_FILE" >&2

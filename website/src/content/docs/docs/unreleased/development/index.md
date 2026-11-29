@@ -1,11 +1,11 @@
 ---
 title: Development setup
-description: Prepare the Elixir application and its separate website toolchain for local Ytdarr development.
+description: Prepare the Elixir application and its separate website toolchain for local Ytarr development.
 sidebar:
   order: 1
 ---
 
-Use the application toolchain for Ytdarr itself and the Node toolchain only for this documentation website. They are separate projects.
+Use the application toolchain for Ytarr itself and the Node toolchain only for this documentation website. They are separate projects.
 
 ## Prerequisites
 

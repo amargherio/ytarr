@@ -2,10 +2,10 @@
 title: Queues and quota
 sidebar:
   order: 5
-description: Operate Ytdarr background worker capacity, scheduled metadata sync, and YouTube API quota bookkeeping.
+description: Operate Ytarr background worker capacity, scheduled metadata sync, and YouTube API quota bookkeeping.
 ---
 
-Ytdarr uses Oban for background work. Queue concurrency is code/deployment configuration, not a browser Settings control and not a yt-dlp parameter-set field. Open `/oban` on a trusted network to inspect jobs; it is not a pause, cancel, or reorder console.
+Ytarr uses Oban for background work. Queue concurrency is code/deployment configuration, not a browser Settings control and not a yt-dlp parameter-set field. Open `/oban` on a trusted network to inspect jobs; it is not a pause, cancel, or reorder console.
 
 ## Worker queues
 
@@ -27,7 +27,7 @@ The base configuration supplies `default: 10`, `video_downloader: 2`, `video_imp
 
 ## Scheduling metadata sync
 
-At application boot, Ytdarr queues the first batch-sync job for **120 seconds** later. After each batch run, it schedules its successor according to `sync_interval_minutes`, default 24 hours. Saving the setting replaces the pending automatic run with a new one using the updated interval; a running sync is allowed to finish. See [Settings](../settings/#automatic-metadata-sync).
+At application boot, Ytarr queues the first batch-sync job for **120 seconds** later. After each batch run, it schedules its successor according to `sync_interval_minutes`, default 24 hours. Saving the setting replaces the pending automatic run with a new one using the updated interval; a running sync is allowed to finish. See [Settings](../settings/#automatic-metadata-sync).
 
 Batch sync operates on monitored channels and playlists. It estimates quota before work, batches metadata calls where possible, and performs incremental checks using `last_checked_at` where applicable. A manual single-content sync uses `sync_worker`, not the batch scheduler.
 
@@ -35,7 +35,7 @@ If an automatic or manual sync cannot afford its estimated YouTube quota, it is 
 
 ## YouTube API quota
 
-The YouTube Data API default project budget is **10,000 units per day**. Ytdarr’s tracker charges one unit for a read and 100 units for a search. These are tracker costs; Google provider policy and actual endpoint costs remain authoritative.
+The YouTube Data API default project budget is **10,000 units per day**. Ytarr’s tracker charges one unit for a read and 100 units for a search. These are tracker costs; Google provider policy and actual endpoint costs remain authoritative.
 
 The tracker persists usage in SQLite, so use survives restarts. It has the following internal records:
 
@@ -47,7 +47,7 @@ The tracker persists usage in SQLite, so use survives restarts. It has the follo
 
 ### Reset-time distinction
 
-Google documents its default quota reset in Pacific Time. Ytdarr’s bookkeeping is deliberately simpler: it calculates the day as UTC−8 and reports the next reset as 08:00 UTC, checking for rollover hourly. It is **not DST-aware**. Treat the provider console and provider enforcement as the source of truth; the application counter is an operational guard, not a replacement for provider quota visibility.
+Google documents its default quota reset in Pacific Time. Ytarr’s bookkeeping is deliberately simpler: it calculates the day as UTC−8 and reports the next reset as 08:00 UTC, checking for rollover hourly. It is **not DST-aware**. Treat the provider console and provider enforcement as the source of truth; the application counter is an operational guard, not a replacement for provider quota visibility.
 
 ## Safe operations and recovery
 

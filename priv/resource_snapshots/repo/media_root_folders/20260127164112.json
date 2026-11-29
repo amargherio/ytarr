@@ -63,7 +63,7 @@
   ],
   "table": "media_root_folders",
   "hash": "8BE608C2DB5E16CD9A36C8A7A91ABC57AE90A860DD62DFD231752134055D1043",
-  "repo": "Elixir.Ytdarr.Repo",
+  "repo": "Elixir.Ytarr.Repo",
   "multitenancy": {
     "global": null,
     "attribute": null,

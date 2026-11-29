@@ -1,7 +1,7 @@
-defmodule Ytdarr.TestSupport.VideoImportFileOps do
+defmodule Ytarr.TestSupport.VideoImportFileOps do
   @moduledoc false
 
-  @behaviour Ytdarr.Media.VideoImport.FileOps
+  @behaviour Ytarr.Media.VideoImport.FileOps
 
   @type operation :: :copy | :link | :quarantine | :restore | :remove
 
@@ -70,7 +70,7 @@ defmodule Ytdarr.TestSupport.VideoImportFileOps do
     path
     |> Path.dirname()
     |> Path.basename()
-    |> String.starts_with?(".ytdarr-import-")
+    |> String.starts_with?(".ytarr-import-")
   end
 
   defp fail_before(agent, operation) do

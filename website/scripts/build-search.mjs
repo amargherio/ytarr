@@ -7,5 +7,5 @@ await build({
   format: 'esm',
   platform: 'browser',
   target: 'es2022',
-  define: { 'import.meta.env.BASE_URL': '"/ytdarr/"' },
+  define: { 'import.meta.env.BASE_URL': '"/ytarr/"' },
 });

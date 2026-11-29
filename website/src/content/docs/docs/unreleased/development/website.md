@@ -1,6 +1,6 @@
 ---
 title: Website authoring
-description: Author, preview, search, and release-version the static Ytdarr documentation website.
+description: Author, preview, search, and release-version the static Ytarr documentation website.
 sidebar:
   order: 4
 ---

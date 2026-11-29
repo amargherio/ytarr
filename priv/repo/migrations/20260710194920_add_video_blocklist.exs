@@ -1,4 +1,4 @@
-defmodule Ytdarr.Repo.Migrations.AddVideoBlocklist do
+defmodule Ytarr.Repo.Migrations.AddVideoBlocklist do
   @moduledoc """
   Updates resources based on their most recent snapshots.
 

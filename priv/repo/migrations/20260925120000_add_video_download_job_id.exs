@@ -1,4 +1,4 @@
-defmodule Ytdarr.Repo.Migrations.AddVideoDownloadJobId do
+defmodule Ytarr.Repo.Migrations.AddVideoDownloadJobId do
   @moduledoc """
   Persists the exact Oban downloader job currently associated with a video.
   """
@@ -15,7 +15,7 @@ defmodule Ytdarr.Repo.Migrations.AddVideoDownloadJobId do
     UPDATE videos
     SET download_job_id = (
       SELECT job.id FROM oban_jobs AS job
-      WHERE job.worker = 'Ytdarr.ObanWorkers.VideoDownloader'
+      WHERE job.worker = 'Ytarr.ObanWorkers.VideoDownloader'
         AND job.queue = 'video_downloader'
         AND job.state IN ('available', 'scheduled', 'executing', 'retryable', 'suspended')
         AND json_valid(job.args)

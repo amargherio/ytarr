@@ -1,18 +1,18 @@
 services:
-  ytdarr:
-    image: ghcr.io/amargherio/ytdarr:latest
+  ytarr:
+    image: ghcr.io/amargherio/ytarr:latest
     build:
       context: ..
       dockerfile: deploy/Dockerfile
       args:
-        VERSION: ${YTDARR_VERSION:-dev}
+        VERSION: ${YTARR_VERSION:-dev}
     env_file:
       - .env
     ports:
-      - "${YTDARR_PORT:-4000}:4000"
+      - "${YTARR_PORT:-4000}:4000"
     volumes:
-      - ytdarr-data:/data
-      - ${YTDARR_DOWNLOADS_PATH:-./downloads}:/downloads
+      - ytarr-data:/data
+      - ${YTARR_DOWNLOADS_PATH:-./downloads}:/downloads
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:4000/health/ready"]
@@ -22,4 +22,4 @@ services:
       retries: 3
 
 volumes:
-  ytdarr-data:
+  ytarr-data:

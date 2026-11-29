@@ -148,7 +148,7 @@
   ],
   "table": "playlists",
   "hash": "476D36B61A5F4C579D04911E1D4DA3BF9AD0E97D51CDFC9436A5ADD94D0EFBAE",
-  "repo": "Elixir.Ytdarr.Repo",
+  "repo": "Elixir.Ytarr.Repo",
   "multitenancy": {
     "global": null,
     "attribute": null,

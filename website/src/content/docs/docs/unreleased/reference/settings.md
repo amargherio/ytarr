@@ -17,7 +17,7 @@ For every catalog entry except the API-key override described below, lookup uses
 <dl>
   <dt>Type, default, and secrecy</dt><dd>String; unset by default; <strong>secret</strong>.</dd>
   <dt>Input and scope</dt><dd>A YouTube Data API v3 key, stored in SQLite when saved through Settings. The UI masks a configured value; masking does not encrypt the database.</dd>
-  <dt>Precedence</dt><dd>A nonempty direct <code>YTDARR_YOUTUBE_API_KEY</code> takes precedence over the database at runtime. Its <code>_FILE</code> form can only bootstrap an empty database value. See [Runtime environment](../environment/#youtube-credential-bootstrap).</dd>
+  <dt>Precedence</dt><dd>A nonempty direct <code>YTARR_YOUTUBE_API_KEY</code> takes precedence over the database at runtime. Its <code>_FILE</code> form can only bootstrap an empty database value. See [Runtime environment](../environment/#youtube-credential-bootstrap).</dd>
   <dt>Application timing</dt><dd>Runtime: the key is read for YouTube operations. Startup remains possible without it, but YouTube operations cannot work without valid credentials.</dd>
 </dl>
 
@@ -65,8 +65,8 @@ Use the Settings test to make a minimal YouTube API request. It reports empty ke
 ### `media.owner_group`
 
 <dl>
-  <dt>Type and default</dt><dd>String; <code>ytdarr</code>.</dd>
-  <dt>Precedence</dt><dd>Saved database value, otherwise <code>ytdarr</code>; no environment override.</dd>
+  <dt>Type and default</dt><dd>String; <code>ytarr</code>.</dd>
+  <dt>Precedence</dt><dd>Saved database value, otherwise <code>ytarr</code>; no environment override.</dd>
   <dt>Allowed input</dt><dd>A valid POSIX group that exists on the host and includes the running service process.</dd>
   <dt>Scope and timing</dt><dd>SQLite application setting; runtime for new media writes. A changed OS group membership requires a service-process restart before validation can succeed.</dd>
   <dt>Secret?</dt><dd>No.</dd>

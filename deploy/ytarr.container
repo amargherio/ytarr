@@ -1,0 +1,25 @@
+[Unit]
+Description=Ytarr container instance
+Documentation=https://github.com/amargherio/ytarr
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/amargherio/ytarr:latest
+ContainerName=ytarr
+AutoUpdate=registry
+EnvironmentFile=/etc/ytarr/ytarr.env
+PublishPort=4000:4000
+Volume=ytarr-data.volume:/data
+Volume=/srv/ytarr/downloads:/downloads:Z
+HealthCmd=curl --fail --silent http://127.0.0.1:4000/health/ready
+HealthInterval=30s
+HealthTimeout=5s
+HealthRetries=3
+
+[Service]
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

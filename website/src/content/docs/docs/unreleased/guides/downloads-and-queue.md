@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Ytdarr discovers and monitors metadata automatically, but **you choose which videos download**. On a channel detail page, select a video and queue it, then use `/queue` to observe work.
+Ytarr discovers and monitors metadata automatically, but **you choose which videos download**. On a channel detail page, select a video and queue it, then use `/queue` to observe work.
 
 ## Read video states
 

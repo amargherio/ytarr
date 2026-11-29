@@ -62,8 +62,8 @@ if [[ ! "$PORT" =~ ^[0-9]+$ ]] || ((PORT < 1 || PORT > 65535)); then
 fi
 
 case "$RUNTIME" in
-  container) DATABASE_PATH="/data/ytdarr.db" ;;
-  native) DATABASE_PATH="/var/lib/ytdarr/ytdarr.db" ;;
+  container) DATABASE_PATH="/data/ytarr.db" ;;
+  native) DATABASE_PATH="/var/lib/ytarr/ytarr.db" ;;
   *)
     echo "RUNTIME must be container or native" >&2
     exit 1

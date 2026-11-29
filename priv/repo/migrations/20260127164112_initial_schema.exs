@@ -1,4 +1,4 @@
-defmodule Ytdarr.Repo.Migrations.InitialSchema do
+defmodule Ytarr.Repo.Migrations.InitialSchema do
   @moduledoc """
   Updates resources based on their most recent snapshots.
 

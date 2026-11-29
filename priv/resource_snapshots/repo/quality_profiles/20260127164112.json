@@ -106,7 +106,7 @@
   ],
   "table": "quality_profiles",
   "hash": "17048290F7AED41F198578DD76A9AB3501BE8EABC39C286A900C5BF39F32E2CE",
-  "repo": "Elixir.Ytdarr.Repo",
+  "repo": "Elixir.Ytarr.Repo",
   "multitenancy": {
     "global": null,
     "attribute": null,

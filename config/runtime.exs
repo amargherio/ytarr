@@ -12,16 +12,16 @@ import Config
 # If you use `mix release`, you need to explicitly enable the server
 # by passing the PHX_SERVER=true when you start it:
 #
-#     PHX_SERVER=true bin/ytdarr start
+#     PHX_SERVER=true bin/ytarr start
 #
 # Alternatively, you can use `mix phx.gen.release` to generate a `bin/server`
 # script that automatically sets the env var above.
 if System.get_env("PHX_SERVER") do
-  config :ytdarr, YtdarrWeb.Endpoint, server: true
+  config :ytarr, YtarrWeb.Endpoint, server: true
 end
 
 import_roots =
-  System.get_env("YTDARR_IMPORT_ROOTS", "")
+  System.get_env("YTARR_IMPORT_ROOTS", "")
   |> String.split(",", trim: true)
   |> Enum.map(&String.trim/1)
   |> Enum.reject(&(&1 == ""))
@@ -30,22 +30,22 @@ import_roots =
       Path.expand(path)
     else
       raise ArgumentError,
-            "YTDARR_IMPORT_ROOTS entries must be absolute paths; received #{inspect(path)}"
+            "YTARR_IMPORT_ROOTS entries must be absolute paths; received #{inspect(path)}"
     end
   end)
   |> Enum.uniq()
 
-config :ytdarr, :import_roots, import_roots
+config :ytarr, :import_roots, import_roots
 
 if config_env() == :prod do
   database_path =
     System.get_env("DATABASE_PATH") ||
       raise """
       environment variable DATABASE_PATH is missing.
-      For example: /etc/ytdarr/ytdarr.db
+      For example: /etc/ytarr/ytarr.db
       """
 
-  config :ytdarr, Ytdarr.Repo,
+  config :ytarr, Ytarr.Repo,
     database: database_path,
     pool_size: String.to_integer(System.get_env("POOL_SIZE") || "10")
 
@@ -54,7 +54,7 @@ if config_env() == :prod do
   # want to use a different value for prod and you most likely don't want
   # to check this value into version control, so we use an environment
   # variable instead.
-  secret_key_base = Ytdarr.Env.fetch!("SECRET_KEY_BASE")
+  secret_key_base = Ytarr.Env.fetch!("SECRET_KEY_BASE")
 
   host = System.get_env("PHX_HOST") || "example.com"
   port = String.to_integer(System.get_env("PORT") || "4000")
@@ -79,9 +79,9 @@ if config_env() == :prod do
         end)
     end
 
-  config :ytdarr, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
+  config :ytarr, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
-  config :ytdarr, YtdarrWeb.Endpoint,
+  config :ytarr, YtarrWeb.Endpoint,
     url: [host: host, port: 443, scheme: "https"],
     check_origin: allowed_hosts,
     http: [
@@ -94,11 +94,11 @@ if config_env() == :prod do
     ],
     secret_key_base: secret_key_base
 
-  config :ytdarr,
-    token_signing_secret: Ytdarr.Env.fetch!("TOKEN_SIGNING_SECRET")
+  config :ytarr,
+    token_signing_secret: Ytarr.Env.fetch!("TOKEN_SIGNING_SECRET")
 
   # Oban
-  config :ytdarr, Oban,
+  config :ytarr, Oban,
     engine: Oban.Engines.Lite,
     queues: [
       video_downloader: 5,
@@ -106,10 +106,10 @@ if config_env() == :prod do
       sync_worker: 5,
       batch_sync: 1
     ],
-    repo: Ytdarr.Repo
+    repo: Ytarr.Repo
 
   # Nebulex
-  config :ytdarr, Ytdarr.Cache.ImageCache,
+  config :ytarr, Ytarr.Cache.ImageCache,
     gc_interval: :timer.hours(12),
     max_size: 1_000,
     allocated_memory: 512_000_000,
@@ -120,7 +120,7 @@ if config_env() == :prod do
   # To get SSL working, you will need to add the `https` key
   # to your endpoint configuration:
   #
-  #     config :ytdarr, YtdarrWeb.Endpoint,
+  #     config :ytarr, YtarrWeb.Endpoint,
   #       https: [
   #         ...,
   #         port: 443,
@@ -142,7 +142,7 @@ if config_env() == :prod do
   # We also recommend setting `force_ssl` in your config/prod.exs,
   # ensuring no data is ever sent via http, always redirecting to https:
   #
-  #     config :ytdarr, YtdarrWeb.Endpoint,
+  #     config :ytarr, YtarrWeb.Endpoint,
   #       force_ssl: [hsts: true]
   #
   # Check `Plug.SSL` for all available options in `force_ssl`.
@@ -152,7 +152,7 @@ if config_env() == :prod do
   # In production you need to configure the mailer to use a different adapter.
   # Here is an example configuration for Mailgun:
   #
-  #     config :ytdarr, Ytdarr.Mailer,
+  #     config :ytarr, Ytarr.Mailer,
   #       adapter: Swoosh.Adapters.Mailgun,
   #       api_key: System.get_env("MAILGUN_API_KEY"),
   #       domain: System.get_env("MAILGUN_DOMAIN")

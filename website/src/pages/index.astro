@@ -6,7 +6,7 @@ import { docsHref, withBase } from '../lib/urls';
 
 const defaultVersion = manifest.versions.find(({ id }) => id === manifest.defaultVersion) ?? manifest.versions[0];
 if (!defaultVersion) throw new Error('Documentation manifest has no versions.');
-const releaseHref = defaultVersion.tag ? `https://github.com/amargherio/ytdarr/releases/tag/${encodeURIComponent(defaultVersion.tag)}` : null;
+const releaseHref = defaultVersion.tag ? `https://github.com/amargherio/ytarr/releases/tag/${encodeURIComponent(defaultVersion.tag)}` : null;
 ---
 
 <StarlightPage frontmatter={{
@@ -15,10 +15,10 @@ const releaseHref = defaultVersion.tag ? `https://github.com/amargherio/ytdarr/r
   template: 'splash',
   head: [
     { tag: 'meta', attrs: { property: 'og:image', content: new URL(channelsImage.src, Astro.site).href } },
-    { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Ytdarr channel management with two demo channels.' } },
+    { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Ytarr channel management with two demo channels.' } },
   ],
 }}>
-  <section class="marketing-hero" aria-label="Ytdarr overview">
+  <section class="marketing-hero" aria-label="Ytarr overview">
     <div class="marketing-hero-copy">
       <p class="marketing-lede">Monitor channels, choose the videos you want, and organize downloads for Jellyfin, Plex, and Emby.</p>
       <div class="marketing-actions">
@@ -36,10 +36,10 @@ const releaseHref = defaultVersion.tag ? `https://github.com/amargherio/ytdarr/r
         src={channelsImage.src}
         width={channelsImage.width}
         height={channelsImage.height}
-        alt="Ytdarr channel management showing the demo channels Workshop Notes and Field Journal in the channel list."
+        alt="Ytarr channel management showing the demo channels Workshop Notes and Field Journal in the channel list."
         fetchpriority="high"
       />
-      <figcaption>Ytdarr channel management, shown with demo content.</figcaption>
+      <figcaption>Ytarr channel management, shown with demo content.</figcaption>
     </figure>
   </section>
 
@@ -47,7 +47,7 @@ const releaseHref = defaultVersion.tag ? `https://github.com/amargherio/ytdarr/r
     <div class="section-intro">
       <p class="eyebrow">A deliberate media pipeline</p>
       <h2 id="workflow-title">From a channel to a library entry</h2>
-      <p>Ytdarr syncs channel and playlist metadata automatically. Downloads stay a deliberate choice, so your queue contains the videos you selected.</p>
+      <p>Ytarr syncs channel and playlist metadata automatically. Downloads stay a deliberate choice, so your queue contains the videos you selected.</p>
     </div>
     <ol class="workflow-steps">
       <li><strong>Add channels</strong><span>Choose the channels and playlists worth following.</span></li>
@@ -61,7 +61,7 @@ const releaseHref = defaultVersion.tag ? `https://github.com/amargherio/ytdarr/r
     <div class="section-intro">
       <p class="eyebrow">Run it your way</p>
       <h2 id="deployment-title">Choose the setup that fits your host</h2>
-      <p>Start with a local build while Ytdarr is Unreleased. Each path keeps the application state and downloaded media under your control.</p>
+      <p>Start with a local build while Ytarr is Unreleased. Each path keeps the application state and downloaded media under your control.</p>
     </div>
     <div class="deployment-options">
       <article>

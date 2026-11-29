@@ -201,32 +201,32 @@ jobs:
           platforms: linux/amd64
           load: true
           push: false
-          tags: ytdarr:ci
+          tags: ytarr:ci
           build-args: |
             VERSION=${{ github.sha }}
             VCS_REF=${{ github.sha }}
-          cache-from: type=gha,scope=ytdarr-linux-amd64
-          cache-to: type=gha,mode=max,scope=ytdarr-linux-amd64
+          cache-from: type=gha,scope=ytarr-linux-amd64
+          cache-to: type=gha,mode=max,scope=ytarr-linux-amd64
 
       - name: Smoke test image
         run: |
           set -euo pipefail
-          docker run --detach --name ytdarr-smoke \
+          docker run --detach --name ytarr-smoke \
             --env SECRET_KEY_BASE="$(openssl rand -hex 64)" \
             --env TOKEN_SIGNING_SECRET="$(openssl rand -hex 64)" \
             --env PHX_HOST=localhost \
             --env ALLOWED_HOSTS=localhost \
-            --volume ytdarr-smoke-data:/data \
+            --volume ytarr-smoke-data:/data \
             --publish 127.0.0.1:14000:4000 \
-            ytdarr:ci
+            ytarr:ci
 
           for attempt in {1..30}; do
-            status="$(docker inspect --format '{{.State.Health.Status}}' ytdarr-smoke)"
+            status="$(docker inspect --format '{{.State.Health.Status}}' ytarr-smoke)"
             if [[ "$status" == "healthy" ]]; then
               break
             fi
             if [[ "$status" == "unhealthy" || "$attempt" == "30" ]]; then
-              docker logs ytdarr-smoke
+              docker logs ytarr-smoke
               exit 1
             fi
             sleep 2
@@ -234,9 +234,9 @@ jobs:
 
           curl --fail --silent http://127.0.0.1:14000/health/live
           curl --fail --silent http://127.0.0.1:14000/health/ready
-          docker exec ytdarr-smoke sh -c \
-            'test "$(id -u)" = 10001 && test -s /data/ytdarr.db && yt-dlp --version && ffmpeg -version'
+          docker exec ytarr-smoke sh -c \
+            'test "$(id -u)" = 10001 && test -s /data/ytarr.db && yt-dlp --version && ffmpeg -version'
 
       - name: Container logs
         if: always()
-        run: docker logs ytdarr-smoke || true
+        run: docker logs ytarr-smoke || true

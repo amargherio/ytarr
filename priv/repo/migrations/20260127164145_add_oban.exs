@@ -1,4 +1,4 @@
-defmodule Ytdarr.Repo.Migrations.AddOban do
+defmodule Ytarr.Repo.Migrations.AddOban do
   use Ecto.Migration
 
   def up, do: Oban.Migration.up()

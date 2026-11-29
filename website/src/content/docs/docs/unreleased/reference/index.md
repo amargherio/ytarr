@@ -2,7 +2,7 @@
 title: Configuration reference
 sidebar:
   order: 1
-description: Find the exact Ytdarr runtime, Settings, media-resource, queue, and quota configuration behavior.
+description: Find the exact Ytarr runtime, Settings, media-resource, queue, and quota configuration behavior.
 ---
 
 Use this reference when configuring a deployment or deciding whether a Settings control changes running behavior. It separates three layers that are easy to confuse:
@@ -23,7 +23,7 @@ A value marked **Stored only** is real persisted data, but current runtime code 
 ## Operator workflow
 
 1. Set the required production environment: a database path and both signing secrets. Use either each direct secret variable or its corresponding `*_FILE`, never both.
-2. Start Ytdarr, then add a writable media root visible to the service process.
+2. Start Ytarr, then add a writable media root visible to the service process.
 3. Configure a YouTube Data API v3 key in **Settings**, or use the documented bootstrap/override route.
 4. Review the effective ownership and mode policy before the first download. Ensure the service process belongs to its configured group.
 5. Configure only controls whose actual effect matches the desired outcome; consult the resource and queue pages before assuming a stored value changes runtime behavior.

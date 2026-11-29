@@ -2,13 +2,13 @@
 
 set -Eeuo pipefail
 
-readonly APP_USER="${YTDARR_APP_USER:-ytdarr}"
-readonly APP_GROUP="${YTDARR_APP_GROUP:-ytdarr}"
-readonly INSTALL_ROOT="${YTDARR_INSTALL_ROOT:-/opt/ytdarr}"
-readonly STATE_ROOT="${YTDARR_STATE_ROOT:-/var/lib/ytdarr}"
-readonly ENV_FILE="${YTDARR_ENV_FILE:-/etc/ytdarr/ytdarr.env}"
-readonly SERVICE_NAME="${YTDARR_SERVICE_NAME:-ytdarr}"
-readonly RETENTION="${YTDARR_RELEASE_RETENTION:-3}"
+readonly APP_USER="${YTARR_APP_USER:-ytarr}"
+readonly APP_GROUP="${YTARR_APP_GROUP:-ytarr}"
+readonly INSTALL_ROOT="${YTARR_INSTALL_ROOT:-/opt/ytarr}"
+readonly STATE_ROOT="${YTARR_STATE_ROOT:-/var/lib/ytarr}"
+readonly ENV_FILE="${YTARR_ENV_FILE:-/etc/ytarr/ytarr.env}"
+readonly SERVICE_NAME="${YTARR_SERVICE_NAME:-ytarr}"
+readonly RETENTION="${YTARR_RELEASE_RETENTION:-3}"
 readonly VERSIONS_DIR="$INSTALL_ROOT/versions"
 readonly CURRENT_LINK="$INSTALL_ROOT/current"
 
@@ -111,12 +111,12 @@ restore_database() {
   rm -f "$DATABASE_PATH" "${DATABASE_PATH}-wal" "${DATABASE_PATH}-shm"
 
   if [[ "$database_existed" == "true" ]]; then
-    install -o "$APP_USER" -g "$APP_GROUP" -m 0640 "$BACKUP_DIR/ytdarr.db" "$DATABASE_PATH"
+    install -o "$APP_USER" -g "$APP_GROUP" -m 0640 "$BACKUP_DIR/ytarr.db" "$DATABASE_PATH"
 
     for suffix in wal shm; do
-      if [[ -f "$BACKUP_DIR/ytdarr.db-$suffix" ]]; then
+      if [[ -f "$BACKUP_DIR/ytarr.db-$suffix" ]]; then
         install -o "$APP_USER" -g "$APP_GROUP" -m 0640 \
-          "$BACKUP_DIR/ytdarr.db-$suffix" "${DATABASE_PATH}-$suffix"
+          "$BACKUP_DIR/ytarr.db-$suffix" "${DATABASE_PATH}-$suffix"
       fi
     done
   fi
@@ -152,12 +152,12 @@ systemctl stop "${SERVICE_NAME}.service" >/dev/null 2>&1 || true
 install -d -o "$APP_USER" -g "$APP_GROUP" -m 0750 "$BACKUP_DIR"
 if [[ -f "$DATABASE_PATH" ]]; then
   database_existed="true"
-  install -o "$APP_USER" -g "$APP_GROUP" -m 0640 "$DATABASE_PATH" "$BACKUP_DIR/ytdarr.db"
+  install -o "$APP_USER" -g "$APP_GROUP" -m 0640 "$DATABASE_PATH" "$BACKUP_DIR/ytarr.db"
 
   for suffix in wal shm; do
     if [[ -f "${DATABASE_PATH}-$suffix" ]]; then
       install -o "$APP_USER" -g "$APP_GROUP" -m 0640 \
-        "${DATABASE_PATH}-$suffix" "$BACKUP_DIR/ytdarr.db-$suffix"
+        "${DATABASE_PATH}-$suffix" "$BACKUP_DIR/ytarr.db-$suffix"
     fi
   done
 fi
@@ -200,4 +200,4 @@ find "$STATE_ROOT/backups" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' \
   | awk -v keep="$RETENTION" 'NR > keep {sub(/^[^ ]+ /, ""); print}' \
   | xargs --no-run-if-empty rm -rf
 
-echo "Activated Ytdarr $VERSION"
+echo "Activated Ytarr $VERSION"

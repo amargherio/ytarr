@@ -1,16 +1,16 @@
 ---
 title: Troubleshooting
-description: Diagnose Ytdarr startup, API, sync, download, media, import, and proxy failures without destructive guesses.
+description: Diagnose Ytarr startup, API, sync, download, media, import, and proxy failures without destructive guesses.
 sidebar:
   order: 3
 ---
 
-Start with service logs and the health endpoints: `/health/live` shows the process is alive; `/health/ready` is the readiness check. Containers use `docker compose -f deploy/compose.yaml logs`; native installs use `journalctl -u ytdarr`. `/oban` exposes job diagnostics.
+Start with service logs and the health endpoints: `/health/live` shows the process is alive; `/health/ready` is the readiness check. Containers use `docker compose -f deploy/compose.yaml logs`; native installs use `journalctl -u ytarr`. `/oban` exposes job diagnostics.
 
 ## Common symptoms
 
 - **Metadata search or sync fails:** Check that the API key is present, valid, enabled and permitted by its restrictions. Test a valid key, inspect provider quota, and follow the [YouTube API guide](../../guides/youtube-api/).
-- **Quota exhausted:** Compare the provider console with Ytdarr's tracker. Wait for the provider reset and reduce unnecessary searches or syncs.
+- **Quota exhausted:** Compare the provider console with Ytarr's tracker. Wait for the provider reset and reduce unnecessary searches or syncs.
 - **Metadata looks stale:** Check monitoring state, scheduled sync job and quota. Run a refresh, then inspect its job rather than repeatedly adding the channel.
 - **Queued or stalled download:** Check `/queue`, `/oban`, and yt-dlp/ffmpeg availability. Read the job error and correct the cause before re-queuing.
 - **File missing:** Check the media root and service group. Restore the file or correct permissions, then read the single-video recovery message.

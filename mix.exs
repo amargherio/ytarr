@@ -1,11 +1,11 @@
-defmodule Ytdarr.MixProject do
+defmodule Ytarr.MixProject do
   use Mix.Project
 
   @version File.read!(Path.expand("VERSION", __DIR__)) |> String.trim()
 
   def project do
     [
-      app: :ytdarr,
+      app: :ytarr,
       version: @version,
       elixir: "~> 1.20",
       elixirc_paths: elixirc_paths(Mix.env()),
@@ -22,9 +22,9 @@ defmodule Ytdarr.MixProject do
         plt_add_apps: [:mix, :ex_unit, :ash, :ash_authentication, :ash_authentication_phoenix]
       ],
       releases: [
-        ytdarr: [
+        ytarr: [
           overwrite: true,
-          applications: [ytdarr: :permanent],
+          applications: [ytarr: :permanent],
           steps: [:assemble, :tar]
         ]
       ],
@@ -38,7 +38,7 @@ defmodule Ytdarr.MixProject do
   # Type `mix help compile.app` for more information.
   def application do
     [
-      mod: {Ytdarr.Application, []},
+      mod: {Ytarr.Application, []},
       extra_applications: [:logger, :runtime_tools]
     ]
   end
@@ -130,10 +130,10 @@ defmodule Ytdarr.MixProject do
       "ecto.reset": ["ecto.drop", "ecto.setup"],
       test: ["ash.setup --quiet", "test"],
       "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
-      "assets.build": ["compile", "tailwind ytdarr", "esbuild ytdarr"],
+      "assets.build": ["compile", "tailwind ytarr", "esbuild ytarr"],
       "assets.deploy": [
-        "tailwind ytdarr --minify",
-        "esbuild ytdarr --minify",
+        "tailwind ytarr --minify",
+        "esbuild ytarr --minify",
         "phx.digest"
       ],
       precommit: ["compile --warning-as-errors", "deps.unlock --unused", "format", "test"],

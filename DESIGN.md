@@ -1,5 +1,5 @@
 ---
-name: Ytdarr
+name: Ytarr
 description: Self-hosted YouTube channel monitor and video downloader for Jellyfin, Plex, and Emby
 colors:
   signal-red: "oklch(57% 0.24 27.33)"
@@ -97,17 +97,17 @@ components:
     padding: "0.5rem 0.75rem"
 ---
 
-# Design System: Ytdarr
+# Design System: Ytarr
 
 ## 1. Overview
 
 **Creative North Star: "The Control Room"**
 
-Ytdarr is an operations console for your media pipeline. The interface is a focused instrument panel: every element communicates system state, every control is within reach, and nothing decorates for decoration's sake. The design philosophy descends from broadcast control rooms and industrial monitoring: information density earned through clear hierarchy, not crammed in through small fonts.
+Ytarr is an operations console for your media pipeline. The interface is a focused instrument panel: every element communicates system state, every control is within reach, and nothing decorates for decoration's sake. The design philosophy descends from broadcast control rooms and industrial monitoring: information density earned through clear hierarchy, not crammed in through small fonts.
 
-The system is flat, fast, and honest. Surface tone establishes depth. Signal Red marks what needs attention. The rest stays quiet. When a user opens Ytdarr, they should know the health of their pipeline in under two seconds without reading a word.
+The system is flat, fast, and honest. Surface tone establishes depth. Signal Red marks what needs attention. The rest stays quiet. When a user opens Ytarr, they should know the health of their pipeline in under two seconds without reading a word.
 
-This system explicitly rejects YouTube's engagement-driven density, Sonarr's raw utilitarian default, and generic SaaS dashboard templates with hero metric cards and gradient accents. Ytdarr borrows the *arr mental model (channels as series, videos as episodes) but executes it with its own visual voice: tighter, darker, more purposeful.
+This system explicitly rejects YouTube's engagement-driven density, Sonarr's raw utilitarian default, and generic SaaS dashboard templates with hero metric cards and gradient accents. Ytarr borrows the *arr mental model (channels as series, videos as episodes) but executes it with its own visual voice: tighter, darker, more purposeful.
 
 **Key Characteristics:**
 - **State-first hierarchy.** Status badges, progress bars, and queue counts are the loudest elements. Chrome recedes.
@@ -169,7 +169,7 @@ No custom webfonts. The system stack loads instantly, renders crisply at small s
 
 ## 4. Elevation
 
-Ytdarr is flat by design. Depth is conveyed exclusively through surface tone, not shadows.
+Ytarr is flat by design. Depth is conveyed exclusively through surface tone, not shadows.
 
 The three-tier tonal system (base-100 → base-200 → base-300) establishes spatial hierarchy. The sidebar sits on base-200, the main content area on base-100, and borders/dividers use base-300. This progression reads as depth without any box-shadow.
 
@@ -250,7 +250,7 @@ The daisyUI `--depth: 1` token is set but effectively unused for custom componen
 - **Don't** use gradient text (`background-clip: text` with gradient). Emphasis comes from weight and size.
 - **Don't** use identical card grids with icon + heading + text repeated in a row. If content is tabular, use a table. If it's heterogeneous, design for the differences.
 - **Don't** clone YouTube's layout patterns. No recommendation carousels, no engagement feeds, no autoplay UI.
-- **Don't** clone Sonarr's visual treatment verbatim. Ytdarr borrows the mental model, not the stylesheet.
+- **Don't** clone Sonarr's visual treatment verbatim. Ytarr borrows the mental model, not the stylesheet.
 - **Don't** use modals as the first design impulse. Inline editing, expandable rows, and slide-over panels should be exhausted first.
 - **Don't** animate CSS layout properties (width, height, top, left). Use transform and opacity only.
 - **Don't** use glassmorphism (backdrop-blur + transparency) decoratively. Reserve for rare, justified overlays.

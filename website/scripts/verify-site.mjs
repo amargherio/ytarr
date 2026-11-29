@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const axeSource = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
 const siteRoot = resolve(import.meta.dirname, '..');
 const distRoot = resolve(siteRoot, 'dist');
-const basePath = '/ytdarr/';
+const basePath = '/ytarr/';
 const origin = 'http://127.0.0.1:4322';
 const siteUrl = new URL(basePath, origin).href;
 const axeTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -54,7 +54,7 @@ function routeFromOutput(path) {
 async function builtRoutes() {
   if (!await exists(distRoot)) fail(`Expected production output under ${distRoot}; run npm run build first.`);
   const routes = (await walkHtml(distRoot)).map(routeFromOutput).filter(Boolean);
-  if (!routes.includes(basePath)) fail('The built site is missing the /ytdarr/ landing page.');
+  if (!routes.includes(basePath)) fail('The built site is missing the /ytarr/ landing page.');
   return [...new Set(routes)].sort();
 }
 
@@ -197,7 +197,7 @@ async function crawlRoutes(browser, routes) {
       if (/^(?:data|mailto|tel|javascript):/i.test(reference.value)) continue;
       const url = new URL(reference.value, page.url());
       if (!isLocal(url)) continue;
-      if (!insideBase(url)) fail(`${route} references a local URL outside /ytdarr/: ${reference.value}`);
+      if (!insideBase(url)) fail(`${route} references a local URL outside /ytarr/: ${reference.value}`);
       if (url.hash) {
         const key = `${url.origin}${url.pathname}${url.search}#${url.hash.slice(1)}`;
         fragments.set(key, url);
@@ -297,7 +297,7 @@ async function exerciseSearch(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
   attachBrowserDiagnostics(page);
-  const searchRoute = `${basePath}search/?q=YTDARR_YOUTUBE_API_KEY_FILE&version=unreleased`;
+  const searchRoute = `${basePath}search/?q=YTARR_YOUTUBE_API_KEY_FILE&version=unreleased`;
   await goto(page, searchRoute);
   const status = page.locator('#search-status');
   await waitForText(status, /(?:[1-9]\d* results?|No results|Search unavailable)/, 'search completion');

@@ -43,7 +43,7 @@
   ],
   "table": "users",
   "hash": "58C5D3DE616F967D77510E5B3ADC6907392E11F5DEBF31040A1C304A526E14BC",
-  "repo": "Elixir.Ytdarr.Repo",
+  "repo": "Elixir.Ytarr.Repo",
   "multitenancy": {
     "global": null,
     "attribute": null,

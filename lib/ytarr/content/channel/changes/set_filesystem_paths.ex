@@ -1,0 +1,21 @@
+defmodule Ytarr.Content.Channel.Changes.SetFilesystemPaths do
+  @moduledoc "Sets base_path and generic_video_path when name changes"
+  use Ash.Resource.Change
+
+  @impl true
+  def change(changeset, _opts, _context) do
+    case Ash.Changeset.get_attribute(changeset, :name) do
+      nil ->
+        changeset
+
+      name ->
+        configured_base_path = Ytarr.Settings.get_app_media_root_folder!()
+        base_path = Path.join([configured_base_path, name])
+        generic_video_path = Path.join([base_path, "videos"])
+
+        changeset
+        |> Ash.Changeset.force_change_attribute(:base_path, base_path)
+        |> Ash.Changeset.force_change_attribute(:generic_video_path, generic_video_path)
+    end
+  end
+end

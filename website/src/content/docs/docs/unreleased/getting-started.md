@@ -1,13 +1,13 @@
 ---
 title: Get started
-description: Run Ytdarr locally, configure YouTube access and storage, and manually queue a first video.
+description: Run Ytarr locally, configure YouTube access and storage, and manually queue a first video.
 sidebar:
   order: 2
 ---
 
-Use this path to prove that Ytdarr can discover metadata and write media. It starts a source checkout; use [Docker Compose](../installation/docker-compose/) for a container deployment.
+Use this path to prove that Ytarr can discover metadata and write media. It starts a source checkout; use [Docker Compose](../installation/docker-compose/) for a container deployment.
 
-> **Trusted network required:** Ytdarr's management routes are not protected by the generated sign-in/register/reset screens. Keep this application on a trusted LAN or VPN, or put it behind an externally authenticated TLS proxy. See [security](../operations/security/).
+> **Trusted network required:** Ytarr's management routes are not protected by the generated sign-in/register/reset screens. Keep this application on a trusted LAN or VPN, or put it behind an externally authenticated TLS proxy. See [security](../operations/security/).
 
 ## Prerequisites
 
@@ -18,8 +18,8 @@ Install the Elixir and Erlang versions in `.tool-versions`, plus `yt-dlp` and `f
 1. Clone the repository and prepare its development dependencies and database:
 
    ```sh
-   git clone https://github.com/amargherio/ytdarr.git
-   cd ytdarr
+   git clone https://github.com/amargherio/ytarr.git
+   cd ytarr
    mix setup
    mix phx.server
    ```

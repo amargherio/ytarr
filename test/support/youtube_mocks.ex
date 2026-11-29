@@ -1,4 +1,4 @@
-defmodule Ytdarr.YouTubeMocks do
+defmodule Ytarr.YouTubeMocks do
   @moduledoc """
   Mock data generators for YouTube API responses.
   Used in tests to simulate YouTube Data API v3 responses.

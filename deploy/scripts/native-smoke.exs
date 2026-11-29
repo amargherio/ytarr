@@ -1,4 +1,4 @@
-defmodule Ytdarr.NativeSmokeMedia do
+defmodule Ytarr.NativeSmokeMedia do
   def init(opts), do: opts
 
   def call(conn, opts) do
@@ -12,19 +12,19 @@ defmodule Ytdarr.NativeSmokeMedia do
   end
 end
 
-alias Ytdarr.{Content, Settings}
+alias Ytarr.{Content, Settings}
 root = System.fetch_env!("NATIVE_SMOKE_ROOT")
 Application.put_env(:bcrypt_elixir, :log_rounds, 4)
 
 Application.put_env(
-  :ytdarr,
+  :ytarr,
   Oban,
-  Keyword.put(Application.fetch_env!(:ytdarr, Oban), :testing, :manual)
+  Keyword.put(Application.fetch_env!(:ytarr, Oban), :testing, :manual)
 )
 
-{:ok, _} = Application.ensure_all_started(:ytdarr)
+{:ok, _} = Application.ensure_all_started(:ytarr)
 true = Bcrypt.verify_pass("native-smoke", Bcrypt.hash_pwd_salt("native-smoke"))
-%{rows: [[1]]} = Ecto.Adapters.SQL.query!(Ytdarr.Repo, "SELECT 1")
+%{rows: [[1]]} = Ecto.Adapters.SQL.query!(Ytarr.Repo, "SELECT 1")
 32 = byte_size(:crypto.strong_rand_bytes(32))
 
 %Req.Response{status: 200} =
@@ -49,7 +49,7 @@ media = Path.join(root, "fixture.mp4")
     ], stderr_to_stdout: true)
 
 {:ok, server} =
-  Bandit.start_link(plug: {Ytdarr.NativeSmokeMedia, [media: media]}, port: 0, ip: {127, 0, 0, 1})
+  Bandit.start_link(plug: {Ytarr.NativeSmokeMedia, [media: media]}, port: 0, ip: {127, 0, 0, 1})
 
 {:ok, {_ip, port}} = ThousandIsland.listener_info(server)
 {:ok, _} = Settings.create_media_root_folder(%{path: root})
@@ -84,7 +84,7 @@ media = Path.join(root, "fixture.mp4")
   })
 
 {:ok, job} = Content.queue_video_download(video.id, channel.id)
-:ok = Ytdarr.ObanWorkers.VideoDownloader.perform(job)
+:ok = Ytarr.ObanWorkers.VideoDownloader.perform(job)
 video = Content.get_video!(video.id)
 true = video.is_downloaded
 true = File.regular?(video.download_path)

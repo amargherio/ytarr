@@ -1,4 +1,4 @@
-defmodule Ytdarr.Repo.Migrations.AddDownloadStateToVideos do
+defmodule Ytarr.Repo.Migrations.AddDownloadStateToVideos do
   @moduledoc """
   Updates resources based on their most recent snapshots.
 

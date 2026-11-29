@@ -183,7 +183,7 @@
   ],
   "table": "channels",
   "hash": "4AB23373202DE350EBE6B1674456F9F08FB9ACC50FA34DCB00F402541D2BC2F6",
-  "repo": "Elixir.Ytdarr.Repo",
+  "repo": "Elixir.Ytarr.Repo",
   "multitenancy": {
     "global": null,
     "attribute": null,

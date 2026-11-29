@@ -93,7 +93,7 @@
   ],
   "table": "playlist_videos",
   "hash": "7498DF43502F595BAB278CAFD574C3AE0FF200D2170575EC01916DCD3C6A15F5",
-  "repo": "Elixir.Ytdarr.Repo",
+  "repo": "Elixir.Ytarr.Repo",
   "multitenancy": {
     "global": null,
     "attribute": null,

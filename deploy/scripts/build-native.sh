@@ -41,9 +41,9 @@ fi
 command -v "$engine" >/dev/null || { echo 'Install Podman or Docker, or set CONTAINER_ENGINE' >&2; exit 1; }
 revision="${VCS_REF:-$(git rev-parse HEAD)}"
 common=(--platform linux/amd64 --file deploy/Dockerfile --build-arg "BASE_IMAGE=$base_image")
-"$engine" build "${common[@]}" --target runtime --tag "localhost/ytdarr-native-runtime:$target" .
-"$engine" build "${common[@]}" --build-arg "VCS_REF=$revision" --build-arg "NATIVE_BUILD_JOBS=${NATIVE_BUILD_JOBS:-4}" --target artifacts --tag "localhost/ytdarr-native-artifacts:$target" .
-container="$("$engine" create "localhost/ytdarr-native-artifacts:$target" /bin/true)"
+"$engine" build "${common[@]}" --target runtime --tag "localhost/ytarr-native-runtime:$target" .
+"$engine" build "${common[@]}" --build-arg "VCS_REF=$revision" --build-arg "NATIVE_BUILD_JOBS=${NATIVE_BUILD_JOBS:-4}" --target artifacts --tag "localhost/ytarr-native-artifacts:$target" .
+container="$("$engine" create "localhost/ytarr-native-artifacts:$target" /bin/true)"
 trap '"$engine" rm -f "$container" >/dev/null' EXIT
 mkdir -p "dist/native/$target"
 "$engine" cp "$container:/out/." "dist/native/$target/"

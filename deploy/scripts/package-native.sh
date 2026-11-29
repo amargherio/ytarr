@@ -8,8 +8,8 @@ source /etc/os-release
 os_version="${VERSION_ID:-rolling}"
 target="$ID-$os_version"
 version="$(tr -d '\r\n' < VERSION)"
-release="${MIX_BUILD_PATH:-_build/prod}/rel/ytdarr"
-[[ -x "$release/bin/ytdarr" ]] || { echo "Missing assembled release: $release" >&2; exit 1; }
+release="${MIX_BUILD_PATH:-_build/prod}/rel/ytarr"
+[[ -x "$release/bin/ytarr" ]] || { echo "Missing assembled release: $release" >&2; exit 1; }
 revision="${VCS_REF:-$(git rev-parse HEAD)}"
 [[ "$revision" =~ ^[0-9a-f]{7,64}$ ]] || { echo 'VCS_REF must identify the source commit' >&2; exit 1; }
 read -r _ glibc_version < <(getconf GNU_LIBC_VERSION)
@@ -19,7 +19,7 @@ printf 'format=1\nversion=%s\nos_id=%s\nos_version=%s\narch=x86_64\nglibc_versio
   "$version" "$ID" "$os_version" "$glibc_version" "$otp_version" "$elixir_version" "$revision" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$release/release-target"
 mkdir -p "$output"
 output="$(realpath "$output")"
-archive="ytdarr-$version-linux-$target-x86_64.tar.gz"
+archive="ytarr-$version-linux-$target-x86_64.tar.gz"
 tar -czf "$output/$archive" -C "$release" .
 cp "$release/release-target" "$output/$archive.manifest"
 (cd "$output" && sha256sum "$archive" > "$archive.sha256")

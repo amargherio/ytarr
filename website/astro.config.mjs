@@ -8,20 +8,20 @@ const sections = ['installation', 'guides', 'operations', 'reference', 'developm
 
 export default defineConfig({
   site: 'https://amargherio.github.io',
-  base: '/ytdarr',
+  base: '/ytarr',
   output: 'static',
   trailingSlash: 'always',
   vite: { plugins: [tailwindcss()], build: { modulePreload: false } },
   integrations: [
     starlight({
-      title: 'Ytdarr',
+      title: 'Ytarr',
       description: 'Self-hosted YouTube channel monitoring and downloads for your media library.',
       defaultLocale: 'en',
       disable404Route: true,
       customCss: ['./src/styles/site.css'],
       routeMiddleware: './src/route-data.ts',
       expressiveCode: { frames: { showCopyToClipboardButton: false } },
-      head: [{ tag: 'script', attrs: { src: '/ytdarr/copy.js', defer: true } }],
+      head: [{ tag: 'script', attrs: { src: '/ytarr/copy.js', defer: true } }],
       components: {
         Header: './src/components/SiteHeader.astro',
         PageTitle: './src/components/ArticleTitle.astro',
@@ -38,7 +38,7 @@ export default defineConfig({
             items: [{ autogenerate: { directory: `docs/${id}/${section}` } }],
           })),
       ]),
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/amargherio/ytdarr' }],
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/amargherio/ytarr' }],
     }),
   ],
 });

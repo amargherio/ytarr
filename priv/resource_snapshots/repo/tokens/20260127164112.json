@@ -73,7 +73,7 @@
   ],
   "table": "tokens",
   "hash": "05428E4ED50D0393623B844FD4D78A9FDDAB956568BD9CC7A8598478D18A2EF7",
-  "repo": "Elixir.Ytdarr.Repo",
+  "repo": "Elixir.Ytarr.Repo",
   "multitenancy": {
     "global": null,
     "attribute": null,

@@ -1,9 +1,9 @@
-defmodule Ytdarr.ContentFixtures do
+defmodule Ytarr.ContentFixtures do
   @moduledoc """
   Test fixtures for Content domain resources.
   """
 
-  alias Ytdarr.Content
+  alias Ytarr.Content
 
   @doc """
   Generate a channel.

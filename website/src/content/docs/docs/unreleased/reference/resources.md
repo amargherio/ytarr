@@ -5,23 +5,23 @@ sidebar:
 description: Configure media roots, filesystem permissions, quality profiles, and yt-dlp parameter sets.
 ---
 
-Resources are records managed in **Settings**, not environment variables. They validate against the host or container filesystem seen by the Ytdarr process. For related key/value controls, see [Settings](../settings/).
+Resources are records managed in **Settings**, not environment variables. They validate against the host or container filesystem seen by the Ytarr process. For related key/value controls, see [Settings](../settings/).
 
 ## Media root folders
 
 A media-root record has the following fields:
 
 <dl>
-  <dt><code>path</code></dt><dd>Required, unique, nonblank absolute path. It must already exist, be a directory, and be writable by the Ytdarr process.</dd>
+  <dt><code>path</code></dt><dd>Required, unique, nonblank absolute path. It must already exist, be a directory, and be writable by the Ytarr process.</dd>
   <dt><code>purpose</code></dt><dd>Required string, default <code>videos</code>. Allowed values: <code>videos</code>, <code>music</code>, or <code>podcasts</code>.</dd>
   <dt><code>active</code></dt><dd>Required boolean, default <code>true</code>. The last active root cannot be disabled or deleted.</dd>
 </dl>
 
-When no active root exists, Ytdarr falls back to `/downloads` for newly derived channel paths. Multiple active roots are permitted, but there is **no ordering guarantee** among them; do not use `purpose` to expect content routing. Editing a root does not relocate saved channel paths or existing files.
+When no active root exists, Ytarr falls back to `/downloads` for newly derived channel paths. Multiple active roots are permitted, but there is **no ordering guarantee** among them; do not use `purpose` to expect content routing. Editing a root does not relocate saved channel paths or existing files.
 
 ### Add a root safely
 
-1. Create the directory in the same host or container namespace as Ytdarr and grant the service process write access.
+1. Create the directory in the same host or container namespace as Ytarr and grant the service process write access.
 2. In **Settings → Media Management**, add its absolute path, choose a purpose, and leave it active.
 3. Confirm that the root health check is healthy. If validation reports “not found,” “not a directory,” or “not writable,” correct the path or host permissions rather than entering a browser-local path.
 4. Treat a root change as future placement only; move existing media with an operator-managed migration if required.
@@ -30,11 +30,11 @@ When no active root exists, Ytdarr falls back to `/downloads` for newly derived 
 
 The media settings form manages three runtime keys:
 
-- **`media.owner_group`**, default `ytdarr`: an existing POSIX group containing the service process; new media writes use it as their group.
+- **`media.owner_group`**, default `ytarr`: an existing POSIX group containing the service process; new media writes use it as their group.
 - **`media.file_mode`**, default `0644`: three octal digits, optionally prefixed with `0`; new regular-file writes use it.
 - **`media.directory_mode`**, default `0755`: three octal digits, optionally prefixed with `0`; new directory writes use it.
 
-A system-group change is not visible to an already-running service process: add the service user to the group, then restart Ytdarr before saving/retrying. The policy applies group and modes to regular files and directories; it does not silently grant access through an incompatible mount.
+A system-group change is not visible to an already-running service process: add the service user to the group, then restart Ytarr before saving/retrying. The policy applies group and modes to regular files and directories; it does not silently grant access through an incompatible mount.
 
 **Apply to existing media** queues a `media_permissions` job that snapshots the selected group ID and modes at enqueue time. It traverses all configured roots, skips symbolic links rather than following them, and is best-effort: correct the reported paths and rerun if failures remain. It has one attempt, so a failed job is not retried automatically.
 
@@ -71,7 +71,7 @@ At worker execution, the downloader reads the resource marked default—so addit
 
 There are no built-in download-option defaults. Configure embedding, subtitles, merge format, timestamps, and other yt-dlp preferences in the default parameter set. The worker still supplies its application-managed progress-reporting flags and output path.
 
-When the default set has a nonempty `format`, Ytdarr appends `-f <format>` as a single value. It then appends `extra_args`, preserving their order and repeated options. Separate arguments with spaces, tabs, or newlines; single quotes, double quotes, and backslash escapes preserve values containing whitespace. Arguments are passed directly to yt-dlp, not through a shell: environment variables, command substitutions, and wildcards are not expanded. Unmatched quotes fail the download with an `invalid_ytdlp_parameters` error rather than running partial arguments. Ytdarr adds its own progress and output arguments last. See [Queues and quota](../queues-and-quota/#worker-queues) for global worker capacity.
+When the default set has a nonempty `format`, Ytarr appends `-f <format>` as a single value. It then appends `extra_args`, preserving their order and repeated options. Separate arguments with spaces, tabs, or newlines; single quotes, double quotes, and backslash escapes preserve values containing whitespace. Arguments are passed directly to yt-dlp, not through a shell: environment variables, command substitutions, and wildcards are not expanded. Unmatched quotes fail the download with an `invalid_ytdlp_parameters` error rather than running partial arguments. Ytarr adds its own progress and output arguments last. See [Queues and quota](../queues-and-quota/#worker-queues) for global worker capacity.
 
 For example, the **Extra arguments** field accepts:
 

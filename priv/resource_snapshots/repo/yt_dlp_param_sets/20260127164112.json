@@ -93,7 +93,7 @@
   ],
   "table": "yt_dlp_param_sets",
   "hash": "2742602BABFDBF0FE97A9B1567F60889B13C4824EDE36A3FCA82F08F50A439F9",
-  "repo": "Elixir.Ytdarr.Repo",
+  "repo": "Elixir.Ytarr.Repo",
   "multitenancy": {
     "global": null,
     "attribute": null,

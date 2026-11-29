@@ -7,16 +7,16 @@ import { docsHref } from '../lib/urls';
 
 <StarlightPage frontmatter={{
   title: 'Features',
-  description: 'Ytdarr channels, downloads, media organization, and operator controls.',
+  description: 'Ytarr channels, downloads, media organization, and operator controls.',
   template: 'splash',
   head: [
     { tag: 'meta', attrs: { property: 'og:image', content: new URL(channelsImage.src, Astro.site).href } },
-    { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Ytdarr channel management with two demo channels.' } },
+    { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Ytarr channel management with two demo channels.' } },
   ],
 }}>
   <section class="feature-intro" aria-label="Feature overview">
     <p class="marketing-lede">A focused control room for tracking YouTube channels and turning the videos you choose into organized media files.</p>
-    <p>Ytdarr keeps metadata work separate from download decisions, so a monitored channel does not quietly fill your library.</p>
+    <p>Ytarr keeps metadata work separate from download decisions, so a monitored channel does not quietly fill your library.</p>
   </section>
 
   <section class="feature-section" aria-labelledby="channels-title">
@@ -46,7 +46,7 @@ import { docsHref } from '../lib/urls';
     <div>
       <p class="eyebrow">Media organization</p>
       <h2 id="library-title">Create a library your media server can recognize</h2>
-      <p>Ytdarr writes season and episode paths with generated NFO files, then lets you apply a saved permission policy to existing media. Choose a writable media root and configure your media server to scan the resulting TV-library structure.</p>
+      <p>Ytarr writes season and episode paths with generated NFO files, then lets you apply a saved permission policy to existing media. Choose a writable media root and configure your media server to scan the resulting TV-library structure.</p>
       <a href={docsHref(manifest.defaultVersion, 'guides/media-library')}>Set up your media library</a>
     </div>
     <aside class="feature-evidence"><strong>Requires operator setup</strong><span>Media roots, group access, permissions, and media-server library scanning.</span></aside>
@@ -57,7 +57,7 @@ import { docsHref } from '../lib/urls';
     <div>
       <p class="eyebrow">Operator controls</p>
       <h2 id="operator-title">Keep the service healthy on a trusted network</h2>
-      <p>Review health endpoints, queue diagnostics, storage, API quota, and background work. Ytdarr is meant for a trusted network or an externally authenticated proxy, with configuration and backups treated as operator responsibilities.</p>
+      <p>Review health endpoints, queue diagnostics, storage, API quota, and background work. Ytarr is meant for a trusted network or an externally authenticated proxy, with configuration and backups treated as operator responsibilities.</p>
       <a href={docsHref(manifest.defaultVersion, 'operations/security')}>Read the security guidance</a>
     </div>
     <aside class="feature-evidence"><strong>Requires operator setup</strong><span>Trusted-network access, TLS proxying, backups, and host-level permissions.</span></aside>
@@ -75,7 +75,7 @@ import { docsHref } from '../lib/urls';
           <tr><th scope="row">Quality profiles, naming, moves, and orphan cleanup</th><td><strong>Stored only</strong></td><td>These values can be saved, but none changes current download, naming, move, or cleanup behavior.</td></tr>
           <tr><th scope="row">Download selection</th><td><strong>Available</strong></td><td>Choose videos manually. Monitoring metadata does not automatically download new uploads.</td></tr>
           <tr><th scope="row">Management access</th><td><strong>Requires operator setup</strong></td><td>Keep the service on a trusted network or behind externally managed authentication.</td></tr>
-          <tr><th scope="row">Content platform</th><td><strong>Available for YouTube</strong></td><td>Ytdarr currently implements YouTube, not a general multi-platform downloader.</td></tr>
+          <tr><th scope="row">Content platform</th><td><strong>Available for YouTube</strong></td><td>Ytarr currently implements YouTube, not a general multi-platform downloader.</td></tr>
         </tbody>
       </table>
     </div>

@@ -1,6 +1,6 @@
 ---
 title: Native systemd installation
-description: Build and deploy a distribution-matched Linux x86_64 Ytdarr OTP release to a provisioned systemd host.
+description: Build and deploy a distribution-matched Linux x86_64 Ytarr OTP release to a provisioned systemd host.
 sidebar:
   order: 3
 ---
@@ -29,7 +29,7 @@ bash deploy/scripts/build-native.sh --matrix
 
 The matrix IDs are `fedora-44`, `ubuntu-26.10`, `ubuntu-26.04`, `ubuntu-24.04`, and `rocky-10.2`. Container builds need Docker or Podman on a Linux x86_64 build host; set `CONTAINER_ENGINE=docker` or `CONTAINER_ENGINE=podman` to select one explicitly. These containers are **build environments**: the resulting binaries run directly on the matching target host under systemd, with no container engine or Erlang/Elixir installation required there. Container builders enforce `.tool-versions` against the download lock. Host-native builds use the locally installed compatible toolchain and native build dependencies; prefer `.tool-versions` for consistency. The manifest records the actual toolchain versions.
 
-Artifacts are written to `dist/native/TARGET/ytdarr-VERSION-linux-TARGET-x86_64.tar.gz`, alongside `.tar.gz.sha256` and `.tar.gz.manifest`. The archive contains the same plain `release-target` metadata as the manifest, recording the OS/version, architecture, glibc, toolchain, source revision, and build date. `host` resolves to `/etc/os-release`'s `ID` and `VERSION_ID`, falling back to `rolling` when the version is absent, for example `cachyos-rolling`. A rolling-host artifact is a local convenience, **not a portable Linux build**; rebuild after runtime/toolchain changes, and never use it as a substitute for a distribution-targeted artifact.
+Artifacts are written to `dist/native/TARGET/ytarr-VERSION-linux-TARGET-x86_64.tar.gz`, alongside `.tar.gz.sha256` and `.tar.gz.manifest`. The archive contains the same plain `release-target` metadata as the manifest, recording the OS/version, architecture, glibc, toolchain, source revision, and build date. `host` resolves to `/etc/os-release`'s `ID` and `VERSION_ID`, falling back to `rolling` when the version is absent, for example `cachyos-rolling`. A rolling-host artifact is a local convenience, **not a portable Linux build**; rebuild after runtime/toolchain changes, and never use it as a substitute for a distribution-targeted artifact.
 
 To exercise a produced release in a matching clean runtime environment, run `bash deploy/scripts/smoke-native.sh ubuntu-26.04` (or `host` for a host-native release).
 
@@ -62,7 +62,7 @@ Fedora/Rocky's `ffmpeg-free` supplies the `ffmpeg` command; available codecs dep
 
    ```sh
    just release-target ubuntu-26.04
-   just generate-env deploy/native.env ytdarr.example.com native 4000
+   just generate-env deploy/native.env ytarr.example.com native 4000
    ```
 
 2. Provision the target once:
@@ -75,21 +75,21 @@ Fedora/Rocky's `ffmpeg-free` supplies the `ffmpeg` command; available codecs dep
 
    ```sh
    ssh deployer@server.example.com \
-     "sudo chown root:ytdarr /etc/ytdarr/ytdarr.env && sudo chmod 0640 /etc/ytdarr/ytdarr.env && stat -c '%a %U:%G' /etc/ytdarr/ytdarr.env"
+     "sudo chown root:ytarr /etc/ytarr/ytarr.env && sudo chmod 0640 /etc/ytarr/ytarr.env && stat -c '%a %U:%G' /etc/ytarr/ytarr.env"
    ```
 
-   The expected output is `640 root:ytdarr`. If helper overrides change `YTDARR_ENV_FILE` or `YTDARR_APP_GROUP`, substitute those configured values.
+   The expected output is `640 root:ytarr`. If helper overrides change `YTARR_ENV_FILE` or `YTARR_APP_GROUP`, substitute those configured values.
 
 4. Deploy, then repair the file **again immediately after every deployment attempt**, including a failed activation. This form preserves the deployment exit status while ensuring the repair runs:
 
    ```sh
    set +e
    just deploy server.example.com deployer \
-     "dist/native/ubuntu-26.04/ytdarr-$(cat VERSION)-linux-ubuntu-26.04-x86_64.tar.gz"
+     "dist/native/ubuntu-26.04/ytarr-$(cat VERSION)-linux-ubuntu-26.04-x86_64.tar.gz"
    deploy_status=$?
    set -e
    ssh deployer@server.example.com \
-     "sudo chown root:ytdarr /etc/ytdarr/ytdarr.env && sudo chmod 0640 /etc/ytdarr/ytdarr.env && stat -c '%a %U:%G' /etc/ytdarr/ytdarr.env"
+     "sudo chown root:ytarr /etc/ytarr/ytarr.env && sudo chmod 0640 /etc/ytarr/ytarr.env && stat -c '%a %U:%G' /etc/ytarr/ytarr.env"
    test "$deploy_status" -eq 0
    ```
 
@@ -97,11 +97,11 @@ Fedora/Rocky's `ffmpeg-free` supplies the `ffmpeg` command; available codecs dep
 
 Deployment requires an **explicit existing archive** and its adjacent checksum; it never builds a release implicitly. Keep the checkout's `VERSION` equal to the artifact version. Before changing permissions, extracting files, or stopping the service, activation verifies that checksum against the supplied archive, parses its required metadata without executing it, and rejects a missing/invalid manifest, a version mismatch, a different OS/version or architecture, or a host glibc older than the build's glibc. A valid checksum alone does not establish publisher authenticity: use artifacts from a trusted build or release source.
 
-After validation, deployment stops the service, backs up SQLite, migrates, switches `/opt/ytdarr/current`, starts the service, and waits for readiness. Versioned releases live under `/opt/ytdarr/versions`; persistent state and backups default to `/var/lib/ytdarr`.
+After validation, deployment stops the service, backs up SQLite, migrates, switches `/opt/ytarr/current`, starts the service, and waits for readiness. Versioned releases live under `/opt/ytarr/versions`; persistent state and backups default to `/var/lib/ytarr`.
 
 ## Verify and recover
 
-Check `curl --fail http://server.example.com:4000/health/ready` through the host's intended trusted-network route and inspect `journalctl -u ytdarr`. The deployment scripts automatically restore the preceding release and database when migration or readiness fails. To explicitly restore a retained release and its pre-upgrade database, use:
+Check `curl --fail http://server.example.com:4000/health/ready` through the host's intended trusted-network route and inspect `journalctl -u ytarr`. The deployment scripts automatically restore the preceding release and database when migration or readiness fails. To explicitly restore a retained release and its pre-upgrade database, use:
 
 ```sh
 just rollback server.example.com RETAINED_VERSION deployer

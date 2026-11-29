@@ -7,7 +7,7 @@
 # General application configuration
 import Config
 
-config :ytdarr, Oban,
+config :ytarr, Oban,
   engine: Oban.Engines.Lite,
   notifier: Oban.Notifiers.PG,
   queues: [
@@ -18,7 +18,7 @@ config :ytdarr, Oban,
     batch_sync: 1,
     media_permissions: 1
   ],
-  repo: Ytdarr.Repo
+  repo: Ytarr.Repo
 
 config :ash,
   allow_forbidden_field_for_relationships_by_default?: true,
@@ -63,23 +63,23 @@ config :spark,
     ]
   ]
 
-config :ytdarr,
-  ecto_repos: [Ytdarr.Repo],
+config :ytarr,
+  ecto_repos: [Ytarr.Repo],
   generators: [timestamp_type: :utc_datetime],
-  ash_domains: [Ytdarr.Accounts, Ytdarr.Content, Ytdarr.Settings],
+  ash_domains: [Ytarr.Accounts, Ytarr.Content, Ytarr.Settings],
   ash_authentication: [return_error_on_invalid_magic_link_token?: true]
 
-config :ytdarr, :import_roots, []
+config :ytarr, :import_roots, []
 
 # Configures the endpoint
-config :ytdarr, YtdarrWeb.Endpoint,
+config :ytarr, YtarrWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
   render_errors: [
-    formats: [html: YtdarrWeb.ErrorHTML, json: YtdarrWeb.ErrorJSON],
+    formats: [html: YtarrWeb.ErrorHTML, json: YtarrWeb.ErrorJSON],
     layout: false
   ],
-  pubsub_server: Ytdarr.PubSub,
+  pubsub_server: Ytarr.PubSub,
   live_view: [signing_salt: "sK655v0N"]
 
 # Configures the mailer
@@ -89,12 +89,12 @@ config :ytdarr, YtdarrWeb.Endpoint,
 #
 # For production it's recommended to configure a different adapter
 # at the `config/runtime.exs`.
-config :ytdarr, Ytdarr.Mailer, adapter: Swoosh.Adapters.Local
+config :ytarr, Ytarr.Mailer, adapter: Swoosh.Adapters.Local
 
 # Configure esbuild (the version is required)
 config :esbuild,
   version: "0.25.4",
-  ytdarr: [
+  ytarr: [
     args:
       ~w(js/app.js --bundle --target=es2022 --outdir=../priv/static/assets/js --external:/fonts/* --external:/images/* --alias:@=.),
     cd: Path.expand("../assets", __DIR__),
@@ -104,7 +104,7 @@ config :esbuild,
 # Configure tailwind (the version is required)
 config :tailwind,
   version: "4.1.7",
-  ytdarr: [
+  ytarr: [
     args: ~w(
       --input=assets/css/app.css
       --output=priv/static/assets/css/app.css

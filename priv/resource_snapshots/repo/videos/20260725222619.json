@@ -268,7 +268,7 @@
   ],
   "table": "videos",
   "hash": "7041D317A46F3A1E0B32BADEE74C44C5C6058811F1951305E01A1615248C5052",
-  "repo": "Elixir.Ytdarr.Repo",
+  "repo": "Elixir.Ytarr.Repo",
   "multitenancy": {
     "global": null,
     "strategy": null,

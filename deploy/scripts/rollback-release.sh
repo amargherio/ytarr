@@ -2,12 +2,12 @@
 
 set -Eeuo pipefail
 
-readonly APP_USER="${YTDARR_APP_USER:-ytdarr}"
-readonly APP_GROUP="${YTDARR_APP_GROUP:-ytdarr}"
-readonly INSTALL_ROOT="${YTDARR_INSTALL_ROOT:-/opt/ytdarr}"
-readonly STATE_ROOT="${YTDARR_STATE_ROOT:-/var/lib/ytdarr}"
-readonly ENV_FILE="${YTDARR_ENV_FILE:-/etc/ytdarr/ytdarr.env}"
-readonly SERVICE_NAME="${YTDARR_SERVICE_NAME:-ytdarr}"
+readonly APP_USER="${YTARR_APP_USER:-ytarr}"
+readonly APP_GROUP="${YTARR_APP_GROUP:-ytarr}"
+readonly INSTALL_ROOT="${YTARR_INSTALL_ROOT:-/opt/ytarr}"
+readonly STATE_ROOT="${YTARR_STATE_ROOT:-/var/lib/ytarr}"
+readonly ENV_FILE="${YTARR_ENV_FILE:-/etc/ytarr/ytarr.env}"
+readonly SERVICE_NAME="${YTARR_SERVICE_NAME:-ytarr}"
 
 usage() {
   echo "Usage: $0 [--dry-run] TARGET_VERSION" >&2
@@ -44,7 +44,7 @@ backup_dir="$(find "$STATE_ROOT/backups" -mindepth 1 -maxdepth 1 -type d \
   | head -n 1 \
   | cut -d' ' -f2-)"
 
-if [[ -z "$backup_dir" || ! -f "$backup_dir/ytdarr.db" ]]; then
+if [[ -z "$backup_dir" || ! -f "$backup_dir/ytarr.db" ]]; then
   echo "No database backup is available for release $TARGET_VERSION" >&2
   exit 1
 fi
@@ -59,11 +59,11 @@ PORT="${PORT:-4000}"
 if [[ "$dry_run" == "true" ]]; then
   echo "Dry run: no changes will be made"
   echo "Would stop ${SERVICE_NAME}.service"
-  echo "Would replace $DATABASE_PATH with $backup_dir/ytdarr.db"
+  echo "Would replace $DATABASE_PATH with $backup_dir/ytarr.db"
 
   for suffix in wal shm; do
-    if [[ -f "$backup_dir/ytdarr.db-$suffix" ]]; then
-      echo "Would restore $backup_dir/ytdarr.db-$suffix to ${DATABASE_PATH}-$suffix"
+    if [[ -f "$backup_dir/ytarr.db-$suffix" ]]; then
+      echo "Would restore $backup_dir/ytarr.db-$suffix to ${DATABASE_PATH}-$suffix"
     else
       echo "Would remove ${DATABASE_PATH}-$suffix"
     fi
@@ -76,12 +76,12 @@ fi
 
 systemctl stop "${SERVICE_NAME}.service"
 rm -f "$DATABASE_PATH" "${DATABASE_PATH}-wal" "${DATABASE_PATH}-shm"
-install -o "$APP_USER" -g "$APP_GROUP" -m 0640 "$backup_dir/ytdarr.db" "$DATABASE_PATH"
+install -o "$APP_USER" -g "$APP_GROUP" -m 0640 "$backup_dir/ytarr.db" "$DATABASE_PATH"
 
 for suffix in wal shm; do
-  if [[ -f "$backup_dir/ytdarr.db-$suffix" ]]; then
+  if [[ -f "$backup_dir/ytarr.db-$suffix" ]]; then
     install -o "$APP_USER" -g "$APP_GROUP" -m 0640 \
-      "$backup_dir/ytdarr.db-$suffix" "${DATABASE_PATH}-$suffix"
+      "$backup_dir/ytarr.db-$suffix" "${DATABASE_PATH}-$suffix"
   fi
 done
 
@@ -91,7 +91,7 @@ systemctl start "${SERVICE_NAME}.service"
 
 for _attempt in $(seq 1 30); do
   if curl --fail --silent --show-error "http://127.0.0.1:${PORT}/health/ready" >/dev/null; then
-    echo "Rolled back Ytdarr to $TARGET_VERSION"
+    echo "Rolled back Ytarr to $TARGET_VERSION"
     exit 0
   fi
 

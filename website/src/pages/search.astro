@@ -3,7 +3,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import manifest from '../generated/docs-versions.json';
 import { docsHref, withBase } from '../lib/urls';
 ---
-<StarlightPage frontmatter={{ title: 'Search documentation', description: 'Search Ytdarr documentation by release line.', template: 'splash' }}>
+<StarlightPage frontmatter={{ title: 'Search documentation', description: 'Search Ytarr documentation by release line.', template: 'splash' }}>
   <p>Choose the documentation version matching your installation. Results never mix versions.</p>
   <form id="docs-search-form" action={withBase('/search/')} method="get" data-default-version={manifest.defaultVersion}>
     <label for="search-query">Search terms</label>
